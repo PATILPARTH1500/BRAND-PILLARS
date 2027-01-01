@@ -42,7 +42,7 @@ export interface BudgetAllocation {
   label: string;
   amount: string;
   sharePercent: number;
-  tone: 'blue' | 'black' | 'muted';
+  tone: 'blue' | 'teal' | 'coral';
 }
 
 export interface CaseStudyOverviewRow {
@@ -88,7 +88,7 @@ export const DELHI_FOOTWEAR = {
   industry: 'Footwear',
   platform: 'Meta Ads',
   image: '/images/case-footwear.webp',
-  imageAlt: 'Minimalist monochrome studio photograph representing the Delhi Footwear Meta Ads case study',
+  imageAlt: 'Vibrant commercial studio photograph of unbranded athletic sneaker in white, coral and royal blue for the Delhi Footwear Meta Ads case study',
   objective:
     'Generate consistent footwear sales through Meta Ads while maintaining strong advertising efficiency. The campaign was built around one core metric: purchase, instead of likes, reach or engagement.',
   strategySummary:
@@ -167,7 +167,7 @@ export const HOSPITAL_CASE = {
   platform: 'Meta Ads (Facebook & Instagram)',
   campaignObjectiveTag: 'Brand Awareness & Patient Enquiries',
   image: '/images/case-hospital.webp',
-  imageAlt: 'Serene monochrome architectural corridor representing the Hospital healthcare marketing case study',
+  imageAlt: 'Warm sunlit modern hospital and specialist clinic corridor representing the Hospital healthcare marketing case study',
   objective:
     'Increase patient footfall for the Gastroenterology and Orthopaedics departments through awareness campaigns and patient enquiries while improving OPD consultations.',
   strategySummary:
@@ -226,16 +226,16 @@ export const LOCAL_GARMENT = {
   industry: 'Fashion & Retail',
   platform: 'Meta Ads (Facebook & Instagram) + WhatsApp Marketing',
   image: '/images/case-garment.webp',
-  imageAlt: 'Minimalist monochrome studio garment rail representing the Local Garment Business case study',
+  imageAlt: 'Sunlit modern fashion boutique displaying coral, cobalt blue, amber and ivory cotton outfits representing the Local Garment Business case study',
   objective:
     'Increase product enquiries and generate consistent daily sales using Meta Ads and WhatsApp Marketing.',
   strategySummary:
     'Instead of sending users to a website, customers were directed to WhatsApp, where they explored the latest collection, received pricing and size details, and completed their purchase through personalized conversations.',
   dailySpend: '₹1,500',
   allocations: [
-    { label: 'Awareness', amount: '₹300/day', sharePercent: 20, tone: 'black' },
-    { label: 'WhatsApp Leads', amount: '₹900/day', sharePercent: 60, tone: 'blue' },
-    { label: 'Retargeting', amount: '₹300/day', sharePercent: 20, tone: 'muted' },
+    { label: 'Awareness', amount: '₹300/day', sharePercent: 20, tone: 'blue' },
+    { label: 'WhatsApp Leads', amount: '₹900/day', sharePercent: 60, tone: 'teal' },
+    { label: 'Retargeting', amount: '₹300/day', sharePercent: 20, tone: 'coral' },
   ] as BudgetAllocation[],
   winningCreatives: [
     'Offer & Discount Campaigns',

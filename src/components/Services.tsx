@@ -145,7 +145,7 @@ export function Services({ onSelectService }: ServicesProps) {
                     alt={activeCategory.imageAlt}
                     loading="lazy"
                     decoding="async"
-                    className="bp-mono-photo h-full w-full object-cover"
+                    className="bp-photo h-full w-full object-cover"
                   />
                   <div className="absolute bottom-4 left-6 flex items-center gap-3">
                     <span className="bg-bp-black/90 px-3 py-1 font-numeric text-[12px] text-bp-white">
@@ -180,7 +180,7 @@ export function Services({ onSelectService }: ServicesProps) {
                           className="flex items-start gap-3 text-[15px] leading-[1.45] text-bp-charcoal"
                         >
                           <span
-                            className="mt-2 inline-block h-[4px] w-[4px] bg-bp-blue shrink-0"
+                            className="mt-2 inline-block h-[5px] w-[5px] bg-bp-coral shrink-0"
                             aria-hidden="true"
                           />
                           <span>{service}</span>
@@ -193,7 +193,7 @@ export function Services({ onSelectService }: ServicesProps) {
                     <button
                       type="button"
                       onClick={() => handleEnquire(activeCategory.title)}
-                      className="bp-btn inline-flex h-11 items-center gap-2.5 bg-bp-blue px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-black cursor-pointer"
+                      className="bp-btn inline-flex h-11 items-center gap-2.5 bg-bp-coral px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-black cursor-pointer"
                     >
                       Enquire for this service
                       <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -285,7 +285,7 @@ export function Services({ onSelectService }: ServicesProps) {
                             alt={category.imageAlt}
                             loading="lazy"
                             decoding="async"
-                            className="bp-mono-photo h-full w-full object-cover"
+                            className="bp-photo h-full w-full object-cover"
                           />
                         </div>
 
@@ -300,7 +300,7 @@ export function Services({ onSelectService }: ServicesProps) {
                               className="flex items-start gap-2.5 text-[14px] text-bp-charcoal"
                             >
                               <span
-                                className="mt-2 h-[4px] w-[4px] bg-bp-blue shrink-0"
+                                className="mt-2 h-[5px] w-[5px] bg-bp-coral shrink-0"
                                 aria-hidden="true"
                               />
                               <span>{service}</span>
@@ -311,7 +311,7 @@ export function Services({ onSelectService }: ServicesProps) {
                         <button
                           type="button"
                           onClick={() => handleEnquire(category.title)}
-                          className="bp-btn inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 bg-bp-blue px-6 text-[13px] font-semibold text-bp-white"
+                          className="bp-btn inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 bg-bp-coral px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-black"
                         >
                           Enquire for this service
                           <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

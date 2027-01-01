@@ -116,8 +116,8 @@ export function Navbar() {
                   onClick={() => handleNavClick(item.id)}
                   className={`relative py-1 text-[13px] font-medium tracking-[0.02em] whitespace-nowrap transition-colors duration-200 ${
                     isActive
-                      ? 'text-bp-blue'
-                      : 'text-bp-dark hover:text-bp-blue'
+                      ? 'text-bp-coral'
+                      : 'text-bp-dark hover:text-bp-coral'
                   }`}
                 >
                   {item.label}
@@ -125,7 +125,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active-rule"
                       transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                      className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-bp-blue"
+                      className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-bp-coral"
                     />
                   )}
                 </a>
@@ -139,7 +139,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center text-bp-black border border-bp-light bg-bp-white transition-colors hover:bg-bp-blue hover:text-bp-white hover:border-bp-blue"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center text-bp-black border border-bp-light bg-bp-white transition-colors hover:bg-bp-coral hover:text-bp-white hover:border-bp-coral"
           >
             {menuOpen ? (
               <X className="w-4 h-4" strokeWidth={1.75} />
@@ -149,11 +149,11 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Electric blue scroll progress rail */}
+        {/* Vibrant coral scroll progress rail */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX: progressScaleX }}
-          className="h-[2px] w-full origin-left bg-bp-blue will-change-transform"
+          className="h-[2.5px] w-full origin-left bg-bp-coral will-change-transform"
         />
       </header>
 
@@ -187,7 +187,7 @@ export function Navbar() {
                     }}
                     className={`flex items-baseline justify-between border-b border-bp-dark py-5 font-display text-3xl font-semibold tracking-tight transition-colors ${
                       isActive
-                        ? 'text-bp-blue-soft'
+                        ? 'text-bp-coral-soft'
                         : 'text-bp-light hover:text-bp-white'
                     }`}
                   >
@@ -201,13 +201,13 @@ export function Navbar() {
             </nav>
 
             <div className="space-y-3 border-t border-bp-dark pt-6">
-              <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-blue-soft">
+              <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-amber-soft">
                 Since {BRAND_ESTABLISHED} · Full-Service Digital Growth Partner
               </p>
               <a
                 href="#contact"
                 onClick={() => handleNavClick('contact')}
-                className="inline-flex h-11 items-center justify-center bg-bp-blue px-6 text-[12px] font-semibold uppercase tracking-[0.1em] text-bp-white"
+                className="inline-flex h-11 items-center justify-center bg-bp-coral px-6 text-[12px] font-semibold uppercase tracking-[0.1em] text-bp-white"
               >
                 Get Your Custom Proposal
               </a>

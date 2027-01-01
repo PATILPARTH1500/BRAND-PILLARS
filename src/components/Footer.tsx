@@ -27,7 +27,7 @@ export function Footer() {
               and app development, branding, creative production, influencer marketing and digital
               platform growth solutions. Founded by {BRAND_FOUNDER}.
             </p>
-            <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-blue-soft">
+            <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-amber-soft">
               Since {BRAND_ESTABLISHED}
             </p>
           </div>

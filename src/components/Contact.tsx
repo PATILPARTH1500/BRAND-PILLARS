@@ -191,7 +191,7 @@ export function Contact({ preselectedService }: ContactProps) {
   };
 
   const inputBase =
-    'w-full bg-transparent border-b border-bp-dark py-3 text-[15px] text-bp-white placeholder:text-bp-muted transition-colors duration-200 focus:border-bp-blue-soft focus:outline-none rounded-none';
+    'w-full bg-transparent border-b border-bp-dark py-3 text-[15px] text-bp-white placeholder:text-bp-muted transition-colors duration-200 focus:border-bp-coral-soft focus:outline-none rounded-none';
 
   return (
     <section
@@ -214,10 +214,10 @@ export function Contact({ preselectedService }: ContactProps) {
               </p>
 
               {/* Prominent WhatsApp Enquiry Callout */}
-              <div className="mt-9 border border-bp-blue/60 bg-bp-charcoal p-6 space-y-4">
+              <div className="mt-9 border border-bp-teal-soft/50 bg-bp-charcoal p-6 space-y-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-blue-soft">
+                    <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-teal-soft">
                       Quick Enquiry on WhatsApp
                     </p>
                     <p className="mt-1.5 text-[15px] text-bp-light">
@@ -225,16 +225,16 @@ export function Contact({ preselectedService }: ContactProps) {
                       {WHATSAPP_DISPLAY} placeholder).
                     </p>
                   </div>
-                  <MessageCircle className="h-5 w-5 shrink-0 text-bp-blue-soft" strokeWidth={1.75} />
+                  <MessageCircle className="h-5 w-5 shrink-0 text-bp-teal-soft" strokeWidth={1.75} />
                 </div>
 
                 <Magnet padding={28} magnetStrength={4} maxOffset={10}>
-                  <ClickSpark sparkColor="#8AB4FF" sparkSize={8} sparkRadius={18} sparkCount={7} duration={340}>
+                  <ClickSpark sparkColor={['#2DD4BF', '#FBBF24', '#FFFDF9']} sparkSize={8} sparkRadius={18} sparkCount={7} duration={340}>
                     <a
                       href={WHATSAPP_DEFAULT_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="bp-btn inline-flex h-11 items-center justify-center gap-2.5 bg-bp-blue px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-white hover:text-bp-black"
+                      className="bp-btn inline-flex h-11 items-center justify-center gap-2.5 bg-bp-teal px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-white hover:text-bp-black"
                     >
                       <MessageCircle className="h-4 w-4" strokeWidth={2} />
                       Chat on WhatsApp
@@ -259,7 +259,7 @@ export function Contact({ preselectedService }: ContactProps) {
                       className="group flex items-center justify-between gap-4 py-3.5 text-left transition-colors"
                     >
                       <div className="min-w-0">
-                        <span className="block font-editorial-mono text-[10px] uppercase tracking-[0.12em] text-bp-blue-soft">
+                        <span className="block font-editorial-mono text-[10px] uppercase tracking-[0.12em] text-bp-amber-soft">
                           {channel.label}
                         </span>
                         <span className="mt-0.5 block truncate text-[15px] text-bp-white">
@@ -267,7 +267,7 @@ export function Contact({ preselectedService }: ContactProps) {
                         </span>
                       </div>
                       <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-bp-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-bp-blue-soft"
+                        className="h-4 w-4 shrink-0 text-bp-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-bp-amber-soft"
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
@@ -286,7 +286,7 @@ export function Contact({ preselectedService }: ContactProps) {
               className="border border-bp-dark bg-bp-charcoal/55 p-6 sm:p-10 md:p-12 space-y-6"
             >
               <div className="pb-2 border-b border-bp-dark flex items-center justify-between gap-4">
-                <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-blue-soft">
+                <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-coral-soft">
                   Request Your Custom Proposal
                 </p>
                 {values.service && (
@@ -317,7 +317,7 @@ export function Contact({ preselectedService }: ContactProps) {
                     className={inputBase}
                   />
                   {errors.fullName && (
-                    <p id="error-name" role="alert" className="text-[12px] text-bp-blue-soft">
+                    <p id="error-name" role="alert" className="text-[12px] text-bp-coral-soft">
                       {errors.fullName}
                     </p>
                   )}
@@ -343,7 +343,7 @@ export function Contact({ preselectedService }: ContactProps) {
                     className={inputBase}
                   />
                   {errors.phone && (
-                    <p id="error-phone" role="alert" className="text-[12px] text-bp-blue-soft">
+                    <p id="error-phone" role="alert" className="text-[12px] text-bp-coral-soft">
                       {errors.phone}
                     </p>
                   )}
@@ -371,7 +371,7 @@ export function Contact({ preselectedService }: ContactProps) {
                     className={inputBase}
                   />
                   {errors.email && (
-                    <p id="error-email" role="alert" className="text-[12px] text-bp-blue-soft">
+                    <p id="error-email" role="alert" className="text-[12px] text-bp-coral-soft">
                       {errors.email}
                     </p>
                   )}
@@ -423,7 +423,7 @@ export function Contact({ preselectedService }: ContactProps) {
                   ))}
                 </select>
                 {errors.service && (
-                  <p id="error-service" role="alert" className="text-[12px] text-bp-blue-soft">
+                  <p id="error-service" role="alert" className="text-[12px] text-bp-coral-soft">
                     {errors.service}
                   </p>
                 )}
@@ -448,7 +448,7 @@ export function Contact({ preselectedService }: ContactProps) {
                   className={`${inputBase} resize-y min-h-[110px]`}
                 />
                 {errors.details && (
-                  <p id="error-details" role="alert" className="text-[12px] text-bp-blue-soft">
+                  <p id="error-details" role="alert" className="text-[12px] text-bp-coral-soft">
                     {errors.details}
                   </p>
                 )}
@@ -456,11 +456,11 @@ export function Contact({ preselectedService }: ContactProps) {
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <Magnet padding={28} magnetStrength={4} maxOffset={10}>
-                  <ClickSpark sparkColor="#8AB4FF" sparkSize={9} sparkRadius={22} sparkCount={8} duration={360}>
+                  <ClickSpark sparkColor={['#FF7A59', '#7AA4FF', '#FBBF24']} sparkSize={9} sparkRadius={22} sparkCount={8} duration={360}>
                     <button
                       type="submit"
                       disabled={submitState.status === 'submitting'}
-                      className="bp-btn inline-flex h-12 items-center justify-center bg-bp-blue px-8 text-[14px] font-semibold text-bp-white hover:bg-bp-white hover:text-bp-black disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                      className="bp-btn inline-flex h-12 items-center justify-center bg-bp-coral px-8 text-[14px] font-semibold text-bp-white hover:bg-bp-white hover:text-bp-black disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {submitState.status === 'submitting'
                         ? 'Sending...'
@@ -479,7 +479,7 @@ export function Contact({ preselectedService }: ContactProps) {
               {submitState.status === 'sent' && (
                 <div
                   role="status"
-                  className="border border-bp-blue-soft bg-bp-black p-5 text-[14px] leading-[1.6] text-bp-white"
+                  className="border border-bp-teal-soft bg-bp-black p-5 text-[14px] leading-[1.6] text-bp-white"
                 >
                   {submitState.message}
                 </div>
@@ -496,7 +496,7 @@ export function Contact({ preselectedService }: ContactProps) {
                       href={buildWhatsAppHref(values)}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 font-editorial-mono text-[11px] uppercase tracking-[0.1em] text-bp-blue-soft underline underline-offset-4"
+                      className="inline-flex items-center gap-2 font-editorial-mono text-[11px] uppercase tracking-[0.1em] text-bp-teal-soft underline underline-offset-4"
                     >
                       <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
                       Send on WhatsApp
@@ -515,14 +515,14 @@ export function Contact({ preselectedService }: ContactProps) {
               {submitState.status === 'unconfigured' && (
                 <div
                   role="status"
-                  className="border border-bp-blue-soft/60 bg-bp-black p-5 space-y-4 text-[14px] leading-[1.6] text-bp-light"
+                  className="border border-bp-amber-soft/60 bg-bp-black p-5 space-y-4 text-[14px] leading-[1.6] text-bp-light"
                 >
                   <p className="text-bp-white font-medium">
                     Your details are validated, but no form backend is connected yet.
                   </p>
                   <p>
                     Set{' '}
-                    <code className="font-editorial-mono text-[12px] text-bp-blue-soft">
+                    <code className="font-editorial-mono text-[12px] text-bp-amber-soft">
                       VITE_CONTACT_FORM_ENDPOINT
                     </code>{' '}
                     to enable direct submission. No message was sent from this form—use WhatsApp,
@@ -533,7 +533,7 @@ export function Contact({ preselectedService }: ContactProps) {
                       href={buildWhatsAppHref(values)}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-10 items-center gap-2 bg-bp-blue px-4 font-editorial-mono text-[11px] font-medium uppercase tracking-[0.08em] text-bp-white hover:bg-bp-white hover:text-bp-black transition-colors"
+                      className="inline-flex h-10 items-center gap-2 bg-bp-teal px-4 font-editorial-mono text-[11px] font-medium uppercase tracking-[0.08em] text-bp-white hover:bg-bp-white hover:text-bp-black transition-colors"
                     >
                       <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
                       Send on WhatsApp

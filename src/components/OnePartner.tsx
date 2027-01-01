@@ -84,14 +84,14 @@ export function OnePartner() {
                   } ${item.number === '07' ? 'sm:col-span-2' : ''}`}
                 >
                   <span
-                    className={`absolute top-0 left-0 h-[2px] w-full bg-bp-blue-soft origin-left transition-transform duration-300 ${
+                    className={`absolute top-0 left-0 h-[2px] w-full bg-bp-amber-soft origin-left transition-transform duration-300 ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                     aria-hidden="true"
                   />
                   <span
                     className={`font-numeric text-[12px] ${
-                      isActive ? 'text-bp-blue-soft' : 'text-bp-muted'
+                      isActive ? 'text-bp-amber-soft' : 'text-bp-muted'
                     }`}
                   >
                     {item.number}
@@ -106,7 +106,7 @@ export function OnePartner() {
 
           <div className="lg:col-span-4 flex flex-col justify-between p-7 md:p-10 bg-bp-charcoal/45">
             <div className="space-y-4">
-              <span className="font-numeric text-[12px] text-bp-blue-soft">
+              <span className="font-numeric text-[12px] text-bp-amber-soft">
                 {activeItem.number} / 07
               </span>
               <h3 className="font-display text-[24px] md:text-[26px] font-bold tracking-[-0.025em] leading-[1.14] text-bp-white">
@@ -126,10 +126,10 @@ export function OnePartner() {
                 Let&apos;s work together to make it happen.
               </p>
               <Magnet padding={30} magnetStrength={4} maxOffset={10}>
-                <ClickSpark sparkColor="#8AB4FF" sparkSize={8} sparkRadius={20} sparkCount={7} duration={340}>
+                <ClickSpark sparkColor={['#FF7A59', '#7AA4FF', '#FBBF24']} sparkSize={8} sparkRadius={20} sparkCount={7} duration={340}>
                   <a
                     href="#contact"
-                    className="bp-btn inline-flex h-11 items-center justify-center bg-bp-blue px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-white hover:text-bp-black"
+                    className="bp-btn inline-flex h-11 items-center justify-center bg-bp-coral px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-white hover:text-bp-black"
                   >
                     Get your custom proposal
                   </a>

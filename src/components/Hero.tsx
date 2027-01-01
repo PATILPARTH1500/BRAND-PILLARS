@@ -104,10 +104,10 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <div className="hero-action">
               <Magnet padding={36} magnetStrength={4} maxOffset={12}>
-                <ClickSpark sparkColor="#8AB4FF" sparkSize={9} sparkRadius={22} sparkCount={8} duration={360}>
+                <ClickSpark sparkColor={['#FF7A59', '#7AA4FF', '#FBBF24']} sparkSize={9} sparkRadius={22} sparkCount={8} duration={360}>
                   <a
                     href="#contact"
-                    className="bp-btn inline-flex h-12 items-center justify-center bg-bp-blue px-7 text-[14px] font-semibold text-bp-white whitespace-nowrap hover:bg-bp-black"
+                    className="bp-btn inline-flex h-12 items-center justify-center bg-bp-coral px-7 text-[14px] font-semibold text-bp-white whitespace-nowrap hover:bg-bp-black"
                   >
                     Get your custom proposal
                   </a>
@@ -118,7 +118,7 @@ export function Hero() {
             <div className="hero-action">
               <a
                 href="#services"
-                className="bp-link-static-underline py-1 text-[14px] font-semibold text-bp-black whitespace-nowrap hover:text-bp-blue transition-colors"
+                className="bp-link-static-underline py-1 text-[14px] font-semibold text-bp-black whitespace-nowrap hover:text-bp-coral transition-colors"
               >
                 Explore our services
                 <ArrowDownRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -127,7 +127,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right column — Clean borderless architectural photograph */}
+        {/* Right column — Full-color sunlit agency studio photograph with vibrant accent strip */}
         <div className="lg:col-span-5">
           <div
             ref={imageWrapRef}
@@ -137,12 +137,17 @@ export function Hero() {
               ref={imageRef}
               width={864}
               height={1152}
-              src="/images/hero-monolith.webp"
-              alt="Architectural concrete pillars representing Brand Pillars Studios foundations since 2019"
-              className="bp-mono-photo h-full w-full object-cover object-center will-change-transform"
+              src="/images/hero-agency.webp"
+              alt="Sunlit contemporary digital marketing and creative agency team collaborating around a wooden desk"
+              className="bp-photo h-full w-full object-cover object-center will-change-transform"
               loading="eager"
               decoding="async"
             />
+          </div>
+          <div className="grid grid-cols-3 h-1.5 w-full" aria-hidden="true">
+            <span className="bg-bp-coral" />
+            <span className="bg-bp-blue" />
+            <span className="bg-bp-amber-soft" />
           </div>
         </div>
       </div>

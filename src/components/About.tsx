@@ -50,7 +50,7 @@ export function About() {
           <div className="lg:col-span-4 lg:text-right">
             <time
               dateTime="2019"
-              className="about-reveal block font-numeric text-[clamp(3.8rem,7.5vw,6.4rem)] font-medium leading-none tracking-[-0.06em] text-bp-black"
+              className="about-reveal block font-numeric text-[clamp(3.8rem,7.5vw,6.4rem)] font-medium leading-none tracking-[-0.06em] text-bp-coral"
             >
               {BRAND_ESTABLISHED}
             </time>
@@ -89,7 +89,7 @@ export function About() {
         {/* Band 2 — Founder Hassan + dignified portrait slot */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 py-14 md:py-20 border-b border-bp-light items-center">
           <div className="lg:col-span-5">
-            <div className="about-reveal aspect-[4/3] sm:aspect-[5/4] lg:aspect-square w-full border border-bp-light bg-bp-offwhite flex flex-col items-center justify-center p-8 text-center">
+            <div className="about-reveal aspect-[4/3] sm:aspect-[5/4] lg:aspect-square w-full border border-bp-light border-t-4 border-t-bp-blue bg-bp-offwhite flex flex-col items-center justify-center p-8 text-center">
               <p className="font-display text-[32px] md:text-[38px] font-bold uppercase tracking-[-0.03em] text-bp-black">
                 {BRAND_FOUNDER}
               </p>
@@ -159,7 +159,7 @@ export function About() {
             <p className="mt-2 text-[14px] leading-[1.55] text-bp-dark">
               {BRAND_TAGLINE}
             </p>
-            <p className="mt-2 text-[13px] font-numeric text-bp-blue">
+            <p className="mt-2 text-[13px] font-numeric text-bp-coral">
               Since {BRAND_ESTABLISHED}.
             </p>
           </div>

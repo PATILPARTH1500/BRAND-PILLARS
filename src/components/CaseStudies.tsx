@@ -123,28 +123,36 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
             <span className="col-span-2 text-right">ROAS</span>
           </div>
 
-          {CASE_STUDY_OVERVIEW.map((row) => (
-            <a
-              key={row.number}
-              href={`#${row.id}`}
-              className="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-center px-6 md:px-8 py-5 md:py-6 border-b border-bp-dark last:border-b-0 transition-colors hover:bg-bp-charcoal"
-            >
-              <span className="md:col-span-1 font-editorial-mono text-[12px] text-bp-blue-soft">
-                {row.number}
-              </span>
-              <span className="md:col-span-4 font-display text-[20px] font-bold tracking-[-0.02em] text-bp-white group-hover:translate-x-1 transition-transform">
-                {row.title}
-              </span>
-              <span className="md:col-span-2 font-editorial-mono text-[12px] text-bp-light">
-                {row.platform}
-              </span>
-              <span className="md:col-span-3 text-[14px] text-bp-muted">{row.focus}</span>
-              <span className="md:col-span-2 md:text-right font-editorial-mono text-[13px] font-medium text-bp-blue-soft inline-flex md:justify-end items-center gap-1.5">
-                {row.headlineMetric}
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </span>
-            </a>
-          ))}
+          {CASE_STUDY_OVERVIEW.map((row, idx) => {
+            const accentText =
+              idx === 0
+                ? 'text-bp-coral-soft'
+                : idx === 1
+                  ? 'text-bp-blue-soft'
+                  : 'text-bp-teal-soft';
+            return (
+              <a
+                key={row.number}
+                href={`#${row.id}`}
+                className="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-center px-6 md:px-8 py-5 md:py-6 border-b border-bp-dark last:border-b-0 transition-colors hover:bg-bp-charcoal"
+              >
+                <span className={`md:col-span-1 font-editorial-mono text-[12px] ${accentText}`}>
+                  {row.number}
+                </span>
+                <span className="md:col-span-4 font-display text-[20px] font-bold tracking-[-0.02em] text-bp-white group-hover:translate-x-1 transition-transform">
+                  {row.title}
+                </span>
+                <span className="md:col-span-2 font-editorial-mono text-[12px] text-bp-light">
+                  {row.platform}
+                </span>
+                <span className="md:col-span-3 text-[14px] text-bp-muted">{row.focus}</span>
+                <span className={`md:col-span-2 md:text-right font-editorial-mono text-[13px] font-medium inline-flex md:justify-end items-center gap-1.5 ${accentText}`}>
+                  {row.headlineMetric}
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </span>
+              </a>
+            );
+          })}
         </div>
       </div>
 
@@ -163,14 +171,14 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                   alt={DELHI_FOOTWEAR.imageAlt}
                   loading="lazy"
                   decoding="async"
-                  className="bp-mono-photo h-full w-full object-cover"
+                  className="bp-photo h-full w-full object-cover"
                 />
                 <span className="absolute top-4 left-4 bg-bp-black/90 px-3 py-1 font-editorial-mono text-[10px] uppercase tracking-[0.14em] text-bp-white">
                   {DELHI_FOOTWEAR.number} · {DELHI_FOOTWEAR.industry}
                 </span>
               </div>
 
-              <blockquote className="border-l-2 border-bp-blue pl-5 py-1">
+              <blockquote className="border-l-2 border-bp-coral pl-5 py-1">
                 <p className="font-display text-[20px] md:text-[22px] font-semibold tracking-[-0.02em] leading-[1.3] text-bp-black">
                   &ldquo;{DELHI_FOOTWEAR.principle}&rdquo;
                 </p>
@@ -190,7 +198,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
             <div className="lg:col-span-7 space-y-9">
               <div>
                 <div className="flex flex-wrap items-center gap-3 font-editorial-mono text-[11px] uppercase tracking-[0.12em]">
-                  <span className="text-bp-blue font-medium">Case Study {DELHI_FOOTWEAR.number}</span>
+                  <span className="text-bp-coral font-medium">Case Study {DELHI_FOOTWEAR.number}</span>
                   <span className="text-bp-light">/</span>
                   <span className="text-bp-dark">Industry: {DELHI_FOOTWEAR.industry}</span>
                   <span className="text-bp-light">/</span>
@@ -210,12 +218,12 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                   <div
                     key={m.label}
                     className={`border-r border-b border-bp-light p-5 md:p-6 ${
-                      m.accent ? 'bg-bp-black text-bp-white col-span-2 sm:col-span-2' : 'bg-bp-white'
+                      m.accent ? 'bg-bp-black text-bp-white col-span-2 sm:col-span-2 border-t-2 border-t-bp-coral-soft' : 'bg-bp-white'
                     }`}
                   >
                     <p
                       className={`font-editorial-mono text-[10px] uppercase tracking-[0.12em] ${
-                        m.accent ? 'text-bp-blue-soft' : 'text-bp-medium'
+                        m.accent ? 'text-bp-coral-soft' : 'text-bp-medium'
                       }`}
                     >
                       {m.label}
@@ -240,7 +248,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                     {m.sublabel && (
                       <p
                         className={`mt-2 font-editorial-mono text-[11px] ${
-                          m.accent ? 'text-bp-blue-soft' : 'text-bp-medium'
+                          m.accent ? 'text-bp-coral-soft' : 'text-bp-medium'
                         }`}
                       >
                         {m.sublabel}
@@ -258,7 +266,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-bp-light border border-bp-light">
                   {DELHI_FOOTWEAR.funnel.map((step) => (
                     <div key={step.step} className="bg-bp-offwhite p-4">
-                      <span className="font-editorial-mono text-[10px] text-bp-blue">
+                      <span className="font-editorial-mono text-[10px] text-bp-coral">
                         {step.step}
                       </span>
                       <p className="mt-1 font-display text-[14px] font-bold text-bp-black">
@@ -278,7 +286,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                 <button
                   type="button"
                   onClick={() => setActiveDrawer('footwear')}
-                  className="inline-flex h-11 shrink-0 items-center gap-2 bg-bp-black px-6 text-[11px] font-semibold uppercase tracking-[0.11em] text-bp-white transition-colors hover:bg-bp-blue cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-11 shrink-0 items-center gap-2 bg-bp-black px-6 text-[11px] font-semibold uppercase tracking-[0.11em] text-bp-white transition-colors hover:bg-bp-coral cursor-pointer whitespace-nowrap"
                 >
                   View Full Breakdown
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
@@ -522,7 +530,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                   alt={HOSPITAL_CASE.imageAlt}
                   loading="lazy"
                   decoding="async"
-                  className="bp-mono-photo h-full w-full object-cover"
+                  className="bp-photo h-full w-full object-cover"
                 />
                 <span className="absolute top-4 left-4 bg-bp-black/90 px-3 py-1 font-editorial-mono text-[10px] uppercase tracking-[0.14em] text-bp-white">
                   {HOSPITAL_CASE.number} · {HOSPITAL_CASE.industry}
@@ -560,7 +568,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                   alt={LOCAL_GARMENT.imageAlt}
                   loading="lazy"
                   decoding="async"
-                  className="bp-mono-photo h-full w-full object-cover"
+                  className="bp-photo h-full w-full object-cover"
                 />
                 <span className="absolute top-4 left-4 bg-bp-black/90 px-3 py-1 font-editorial-mono text-[10px] uppercase tracking-[0.14em] text-bp-white">
                   {LOCAL_GARMENT.number} · {LOCAL_GARMENT.industry}
@@ -568,7 +576,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
               </div>
 
               <div className="border border-bp-light bg-bp-offwhite p-6 space-y-4">
-                <p className="font-editorial-mono text-[10px] uppercase tracking-[0.14em] text-bp-blue">
+                <p className="font-editorial-mono text-[10px] uppercase tracking-[0.14em] text-bp-teal">
                   Winning Ad Creatives
                 </p>
                 <ul className="space-y-2.5">
@@ -577,7 +585,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                       key={creative}
                       className="flex items-center gap-3 text-[15px] text-bp-black font-medium"
                     >
-                      <span className="h-[5px] w-[5px] bg-bp-blue shrink-0" aria-hidden="true" />
+                      <span className="h-[5px] w-[5px] bg-bp-teal shrink-0" aria-hidden="true" />
                       <span>{creative}</span>
                     </li>
                   ))}
@@ -594,7 +602,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
             <div className="lg:col-span-7 space-y-9">
               <div>
                 <div className="flex flex-wrap items-center gap-3 font-editorial-mono text-[11px] uppercase tracking-[0.12em]">
-                  <span className="text-bp-blue font-medium">Case Study {LOCAL_GARMENT.number}</span>
+                  <span className="text-bp-teal font-medium">Case Study {LOCAL_GARMENT.number}</span>
                   <span className="text-bp-light">/</span>
                   <span className="text-bp-dark">Industry: {LOCAL_GARMENT.industry}</span>
                   <span className="text-bp-light">/</span>
@@ -620,7 +628,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                 </div>
 
                 <div
-                  className="flex h-3 w-full overflow-hidden bg-bp-offwhite"
+                  className="flex h-3.5 w-full overflow-hidden bg-bp-offwhite"
                   role="img"
                   aria-label="Daily spend allocation: 20% Awareness (₹300), 60% WhatsApp Leads (₹900), 20% Retargeting (₹300)"
                 >
@@ -631,9 +639,9 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                       className={
                         alloc.tone === 'blue'
                           ? 'bg-bp-blue'
-                          : alloc.tone === 'black'
-                            ? 'bg-bp-black'
-                            : 'bg-bp-muted'
+                          : alloc.tone === 'teal'
+                            ? 'bg-bp-teal'
+                            : 'bg-bp-coral'
                       }
                     />
                   ))}
@@ -646,9 +654,9 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                         className={`h-2.5 w-2.5 shrink-0 ${
                           alloc.tone === 'blue'
                             ? 'bg-bp-blue'
-                            : alloc.tone === 'black'
-                              ? 'bg-bp-black'
-                              : 'bg-bp-muted'
+                            : alloc.tone === 'teal'
+                              ? 'bg-bp-teal'
+                              : 'bg-bp-coral'
                         }`}
                         aria-hidden="true"
                       />
@@ -671,12 +679,12 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                   <div
                     key={m.label}
                     className={`border-r border-b border-bp-light p-5 ${
-                      m.accent ? 'bg-bp-black text-bp-white col-span-2' : 'bg-bp-white'
+                      m.accent ? 'bg-bp-black text-bp-white col-span-2 border-t-2 border-t-bp-teal-soft' : 'bg-bp-white'
                     }`}
                   >
                     <p
                       className={`font-editorial-mono text-[10px] uppercase tracking-[0.12em] ${
-                        m.accent ? 'text-bp-blue-soft' : 'text-bp-medium'
+                        m.accent ? 'text-bp-teal-soft' : 'text-bp-medium'
                       }`}
                     >
                       {m.label}
@@ -710,7 +718,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-bp-light border border-bp-light">
                   {LOCAL_GARMENT.funnel.map((step) => (
                     <div key={step.step} className="bg-bp-offwhite p-3.5">
-                      <span className="font-editorial-mono text-[10px] text-bp-blue">
+                      <span className="font-editorial-mono text-[10px] text-bp-teal">
                         {step.step}
                       </span>
                       <p className="mt-1 font-display text-[13px] font-bold text-bp-black leading-snug">
@@ -729,7 +737,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                 <button
                   type="button"
                   onClick={() => setActiveDrawer('garment')}
-                  className="inline-flex h-11 shrink-0 items-center gap-2 bg-bp-black px-6 text-[11px] font-semibold uppercase tracking-[0.11em] text-bp-white transition-colors hover:bg-bp-blue cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-11 shrink-0 items-center gap-2 bg-bp-black px-6 text-[11px] font-semibold uppercase tracking-[0.11em] text-bp-white transition-colors hover:bg-bp-teal cursor-pointer whitespace-nowrap"
                 >
                   View Full Breakdown
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
@@ -751,7 +759,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
           <Magnet padding={28} magnetStrength={4} maxOffset={10}>
             <a
               href="#contact"
-              className="bp-btn inline-flex h-10 shrink-0 items-center justify-center bg-bp-blue px-5 text-[13px] font-semibold text-bp-white hover:bg-bp-black whitespace-nowrap"
+              className="bp-btn inline-flex h-10 shrink-0 items-center justify-center bg-bp-coral px-5 text-[13px] font-semibold text-bp-white hover:bg-bp-black whitespace-nowrap"
             >
               Discuss a campaign
             </a>
@@ -947,7 +955,7 @@ export function CaseStudies({ onEnquire }: CaseStudiesProps) {
                 <button
                   type="button"
                   onClick={() => handleContactJump('Digital Marketing & Growth')}
-                  className="inline-flex h-11 items-center gap-2 bg-bp-blue px-6 text-[12px] font-semibold uppercase tracking-[0.1em] text-bp-white hover:bg-bp-black transition-colors cursor-pointer"
+                  className="inline-flex h-11 items-center gap-2 bg-bp-coral px-6 text-[12px] font-semibold uppercase tracking-[0.1em] text-bp-white hover:bg-bp-black transition-colors cursor-pointer"
                 >
                   Discuss a Similar Campaign
                 </button>

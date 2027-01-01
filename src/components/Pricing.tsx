@@ -79,7 +79,7 @@ export function Pricing() {
                 key={factor.number}
                 className="pricing-reveal py-7 lg:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-5"
               >
-                <span className="font-numeric text-[12px] font-medium text-bp-blue">
+                <span className="font-numeric text-[12px] font-medium text-bp-coral">
                   {factor.number}
                 </span>
                 <div>
@@ -125,7 +125,7 @@ export function Pricing() {
                 <div className="md:col-span-2 md:text-right">
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-bp-blue hover:text-bp-black transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-bp-coral hover:text-bp-black transition-colors whitespace-nowrap"
                   >
                     Discuss
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
@@ -155,10 +155,10 @@ export function Pricing() {
 
           <div className="relative z-10 lg:col-span-4 flex flex-col lg:items-end gap-4">
             <Magnet padding={30} magnetStrength={4} maxOffset={10}>
-              <ClickSpark sparkColor="#8AB4FF" sparkSize={9} sparkRadius={22} sparkCount={8} duration={360}>
+              <ClickSpark sparkColor={['#FF7A59', '#7AA4FF', '#FBBF24']} sparkSize={9} sparkRadius={22} sparkCount={8} duration={360}>
                 <a
                   href="#contact"
-                  className="bp-btn inline-flex h-12 items-center justify-center bg-bp-blue px-8 text-[14px] font-semibold text-bp-white whitespace-nowrap hover:bg-bp-white hover:text-bp-black"
+                  className="bp-btn inline-flex h-12 items-center justify-center bg-bp-coral px-8 text-[14px] font-semibold text-bp-white whitespace-nowrap hover:bg-bp-white hover:text-bp-black"
                 >
                   Get your custom proposal
                 </a>

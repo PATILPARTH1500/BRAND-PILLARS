@@ -53,19 +53,27 @@ export function Industries() {
 
           {/* Right column — Open typographic directory (NO boxed card grid) */}
           <div className="lg:col-span-7 border-t border-bp-black">
-            {INDUSTRIES.map((industry) => (
-              <div
-                key={industry.number}
-                className="industry-row group flex items-baseline gap-6 md:gap-10 border-b border-bp-light py-5 md:py-6 transition-colors duration-200 hover:border-bp-blue"
-              >
-                <span className="font-numeric text-[13px] font-medium text-bp-medium transition-colors duration-200 group-hover:text-bp-blue shrink-0">
-                  {industry.number}
-                </span>
-                <h3 className="font-display text-[clamp(1.2rem,2.1vw,1.75rem)] font-semibold tracking-[-0.02em] leading-[1.25] text-bp-black transition-transform duration-300 ease-out group-hover:translate-x-2">
-                  {industry.name}
-                </h3>
-              </div>
-            ))}
+            {INDUSTRIES.map((industry, index) => {
+              const numColor =
+                index % 3 === 0
+                  ? 'text-bp-coral'
+                  : index % 3 === 1
+                    ? 'text-bp-blue'
+                    : 'text-bp-teal';
+              return (
+                <div
+                  key={industry.number}
+                  className="industry-row group flex items-baseline gap-6 md:gap-10 border-b border-bp-light py-5 md:py-6 transition-colors duration-200 hover:border-bp-coral"
+                >
+                  <span className={`font-numeric text-[13px] font-medium shrink-0 ${numColor}`}>
+                    {industry.number}
+                  </span>
+                  <h3 className="font-display text-[clamp(1.2rem,2.1vw,1.75rem)] font-semibold tracking-[-0.02em] leading-[1.25] text-bp-black transition-transform duration-300 ease-out group-hover:translate-x-2">
+                    {industry.name}
+                  </h3>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

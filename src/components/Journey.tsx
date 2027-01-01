@@ -75,23 +75,23 @@ export function Journey() {
           <div className="hidden lg:block relative h-[2px] w-full bg-bp-dark">
             <div
               ref={lineRef}
-              className="absolute inset-0 bg-bp-blue-soft origin-left will-change-transform"
+              className="absolute inset-0 bg-bp-amber-soft origin-left will-change-transform"
               aria-hidden="true"
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 lg:pt-12 border-t border-bp-blue-soft lg:border-t-0 pt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 lg:pt-12 border-t border-bp-amber-soft lg:border-t-0 pt-8">
             {JOURNEY_STAGES.map((stage) => (
               <article
                 key={stage.period}
                 className={`journey-stage flex flex-col justify-between ${
                   stage.highlight
-                    ? 'bg-bp-charcoal border border-bp-dark p-6 lg:-mt-2'
+                    ? 'bg-bp-charcoal border border-bp-coral-soft/60 p-6 lg:-mt-2'
                     : 'lg:pr-4'
                 }`}
               >
                 <div>
-                  <span className="font-numeric text-[13px] font-medium text-bp-blue-soft">
+                  <span className="font-numeric text-[13px] font-medium text-bp-amber-soft">
                     {stage.period}
                   </span>
                   <h3 className="mt-4 font-display text-[22px] font-bold tracking-[-0.025em] leading-[1.2] text-bp-white">

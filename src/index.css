@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core neutral foundation (synced with DESIGN.md) */
-  --color-bp-black: #080808;
-  --color-bp-charcoal: #191919;
-  --color-bp-dark: #2a2a2a;
-  --color-bp-medium: #5e5e5e;
-  --color-bp-muted: #9a9a9a;
-  --color-bp-light: #e5e5e5;
-  --color-bp-offwhite: #f5f5f5;
-  --color-bp-white: #ffffff;
+  /* Warm studio neutrals + deep midnight indigo dark (synced with DESIGN.md) */
+  --color-bp-black: #0f1020;
+  --color-bp-charcoal: #1a1c33;
+  --color-bp-dark: #2c2e45;
+  --color-bp-medium: #585b73;
+  --color-bp-muted: #a6aac2;
+  --color-bp-light: #e2dfd6;
+  --color-bp-offwhite: #f5f2eb;
+  --color-bp-white: #fffdf9;
 
-  /* Strategic electric blue accent system (WCAG AA 5.17:1 with #FFFFFF) */
-  --color-bp-blue: #2563eb;
-  --color-bp-blue-soft: #8ab4ff;
+  /* Vibrant multi-accent triad (all text pairs WCAG AA >= 4.5:1) */
+  --color-bp-coral: #c62e18;
+  --color-bp-coral-soft: #ff7a59;
+  --color-bp-blue: #2457f5;
+  --color-bp-blue-soft: #7aa4ff;
+  --color-bp-teal: #0a7e73;
+  --color-bp-teal-soft: #2dd4bf;
+  --color-bp-amber: #b45309;
+  --color-bp-amber-soft: #fbbf24;
 
   /* Typography system */
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
@@ -23,16 +29,22 @@
 
 :root {
   color-scheme: light;
-  --bp-black: #080808;
-  --bp-charcoal: #191919;
-  --bp-dark: #2a2a2a;
-  --bp-medium: #5e5e5e;
-  --bp-muted: #9a9a9a;
-  --bp-light: #e5e5e5;
-  --bp-offwhite: #f5f5f5;
-  --bp-white: #ffffff;
-  --bp-blue: #2563eb;
-  --bp-blue-soft: #8ab4ff;
+  --bp-black: #0f1020;
+  --bp-charcoal: #1a1c33;
+  --bp-dark: #2c2e45;
+  --bp-medium: #585b73;
+  --bp-muted: #a6aac2;
+  --bp-light: #e2dfd6;
+  --bp-offwhite: #f5f2eb;
+  --bp-white: #fffdf9;
+  --bp-coral: #c62e18;
+  --bp-coral-soft: #ff7a59;
+  --bp-blue: #2457f5;
+  --bp-blue-soft: #7aa4ff;
+  --bp-teal: #0a7e73;
+  --bp-teal-soft: #2dd4bf;
+  --bp-amber: #b45309;
+  --bp-amber-soft: #fbbf24;
   --bp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --bp-duration-press: 90ms;
   --bp-duration-fast: 180ms;
@@ -78,12 +90,12 @@ body {
 
 /* Accessible keyboard focus rings */
 :focus-visible {
-  outline: 2px solid var(--bp-blue);
+  outline: 2px solid var(--bp-coral);
   outline-offset: 3px;
 }
 
 .on-dark :focus-visible {
-  outline: 2px solid var(--bp-blue-soft);
+  outline: 2px solid var(--bp-amber-soft);
   outline-offset: 3px;
 }
 
@@ -120,7 +132,7 @@ section[id] {
   bottom: -3px;
   width: 100%;
   height: 1px;
-  background-color: var(--bp-blue);
+  background-color: var(--bp-coral);
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.35s var(--bp-ease);
@@ -133,7 +145,7 @@ section[id] {
 }
 
 .on-dark .bp-link-underline::after {
-  background-color: var(--bp-blue-soft);
+  background-color: var(--bp-coral-soft);
 }
 
 .bp-link-static-underline {
@@ -157,14 +169,13 @@ section[id] {
 }
 
 .bp-link-static-underline:hover::after {
-  background-color: var(--bp-blue);
+  background-color: var(--bp-coral);
   transform: scaleX(0.72);
 }
 
-/* Monochrome editorial photo filter */
-.bp-mono-photo {
-  filter: grayscale(100%) contrast(1.06);
-  transition: transform 0.8s var(--bp-ease);
+/* Full-color editorial commercial photo styling */
+.bp-photo {
+  transition: transform 0.75s var(--bp-ease);
 }
 
 /* Respect reduced motion preferences */
@@ -197,5 +208,5 @@ section[id] {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--bp-blue);
+  background: var(--bp-coral);
 }
