@@ -139,7 +139,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center text-bp-black border border-bp-light bg-bp-white transition-colors hover:bg-bp-coral hover:text-bp-white hover:border-bp-coral"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg text-bp-black border border-bp-light bg-bp-white transition-colors hover:bg-bp-coral hover:text-bp-white hover:border-bp-coral"
           >
             {menuOpen ? (
               <X className="w-4 h-4" strokeWidth={1.75} />
@@ -201,15 +201,15 @@ export function Navbar() {
             </nav>
 
             <div className="space-y-3 border-t border-bp-dark pt-6">
-              <p className="font-editorial-mono text-[11px] uppercase tracking-[0.14em] text-bp-amber-soft">
-                Since {BRAND_ESTABLISHED} · Full-Service Digital Growth Partner
+              <p className="text-[13px] text-bp-amber-soft">
+                Since {BRAND_ESTABLISHED}
               </p>
               <a
                 href="#contact"
                 onClick={() => handleNavClick('contact')}
-                className="inline-flex h-11 items-center justify-center bg-bp-coral px-6 text-[12px] font-semibold uppercase tracking-[0.1em] text-bp-white"
+                className="bp-btn inline-flex h-11 items-center justify-center rounded-lg bg-bp-coral px-6 text-[13px] font-semibold text-bp-white"
               >
-                Get Your Custom Proposal
+                Get your custom proposal
               </a>
             </div>
           </motion.div>

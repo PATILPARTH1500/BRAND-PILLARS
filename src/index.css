@@ -57,6 +57,7 @@ html {
   color: var(--bp-black);
   font-family: var(--font-sans);
   overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -69,11 +70,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Editorial display typography */
+/* Display typography */
 .font-display-tight {
   font-family: var(--font-display);
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
 /* Strictly for real numbers, currency, percentages, formulas, years, indices */
@@ -82,10 +84,23 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Back-compat alias kept minimal during transition */
-.font-editorial-mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+/* Clean container elevation tokens (border-declared, zero double border+heavy shadow) */
+.bp-card {
+  background-color: var(--bp-white);
+  border: 1px solid var(--bp-light);
+  border-radius: 16px;
+}
+
+.bp-card-muted {
+  background-color: var(--bp-offwhite);
+  border: 1px solid var(--bp-light);
+  border-radius: 12px;
+}
+
+.bp-card-dark {
+  background-color: var(--bp-charcoal);
+  border: 1px solid var(--bp-dark);
+  border-radius: 16px;
 }
 
 /* Accessible keyboard focus rings */
@@ -104,8 +119,9 @@ section[id] {
   scroll-margin-top: 76px;
 }
 
-/* Better Design interaction baseline: immediate press feedback on interactive controls */
+/* Tactile press feedback on interactive controls */
 .bp-btn {
+  touch-action: manipulation;
   transition:
     background-color var(--bp-duration-fast) var(--bp-ease),
     color var(--bp-duration-fast) var(--bp-ease),
@@ -117,7 +133,7 @@ section[id] {
   transform: scale(0.975);
 }
 
-/* Architectural underline links */
+/* Subtle underline links */
 .bp-link-underline {
   position: relative;
   display: inline-flex;
@@ -135,7 +151,7 @@ section[id] {
   background-color: var(--bp-coral);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 0.35s var(--bp-ease);
+  transition: transform 0.3s var(--bp-ease);
 }
 
 .bp-link-underline:hover::after,
@@ -165,7 +181,7 @@ section[id] {
   background-color: currentColor;
   transform: scaleX(1);
   transform-origin: left center;
-  transition: transform 0.35s var(--bp-ease), background-color 0.25s ease;
+  transition: transform 0.3s var(--bp-ease), background-color 0.25s ease;
 }
 
 .bp-link-static-underline:hover::after {
@@ -175,7 +191,7 @@ section[id] {
 
 /* Full-color editorial commercial photo styling */
 .bp-photo {
-  transition: transform 0.75s var(--bp-ease);
+  transition: transform 0.7s var(--bp-ease);
 }
 
 /* Respect reduced motion preferences */

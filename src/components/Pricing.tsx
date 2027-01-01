@@ -23,10 +23,10 @@ export function Pricing() {
 
     const ctx = gsap.context(() => {
       gsap.from('.pricing-reveal', {
-        y: 22,
+        y: 18,
         opacity: 0,
-        duration: 0.68,
-        stagger: 0.055,
+        duration: 0.62,
+        stagger: 0.05,
         ease: 'power3.out',
         clearProps: 'transform',
         scrollTrigger: {
@@ -44,49 +44,37 @@ export function Pricing() {
     <section
       id="pricing"
       ref={sectionRef}
-      className="bg-bp-white py-24 md:py-32 lg:py-36 border-t border-bp-light"
+      className="bg-bp-white py-20 md:py-28 border-t border-bp-light"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        {/* Header */}
-        <div className="max-w-[820px] mb-16 md:mb-20">
-          <h2 className="pricing-reveal font-display-tight text-[clamp(2.25rem,4.6vw,4.15rem)] font-bold uppercase text-bp-black">
+      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 space-y-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 className="pricing-reveal font-display-tight text-[clamp(2rem,4vw,3.4rem)] font-bold uppercase text-bp-black">
             The right strategy. The right investment.
           </h2>
-          <div className="pricing-reveal mt-7 space-y-4 max-w-[62ch] text-[16px] md:text-[18px] leading-[1.68] text-bp-dark">
-            <p>
-              At {BRAND_NAME}, we believe every business deserves a strategy that aligns with its
-              goals, requirements and growth potential.
-            </p>
-            <p>
-              That is why we do not use one-size-fits-all pricing. Your proposal is built around
-              your business objectives, project scope, required services and level of execution.
-            </p>
-          </div>
+          <p className="pricing-reveal max-w-[40ch] text-[15px] text-bp-medium">
+            Tailored proposals built around your goals and scope — never generic packages.
+          </p>
         </div>
 
-        {/* 5 Factors — clean horizontal strip */}
-        <div className="mb-20 md:mb-24">
-          <div className="flex items-baseline justify-between gap-4 border-b border-bp-black pb-4 mb-2">
-            <h3 className="font-display text-[22px] md:text-[26px] font-bold tracking-[-0.025em] text-bp-black">
-              What determines your investment?
-            </h3>
-            <span className="font-numeric text-[12px] text-bp-medium">05 factors</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-b border-bp-light divide-y sm:divide-y-0 lg:divide-x divide-bp-light">
+        {/* 5 Factors in crisp compact containers */}
+        <div>
+          <h3 className="font-display text-[19px] font-bold text-bp-black mb-5">
+            What determines your investment?
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {INVESTMENT_FACTORS.map((factor) => (
               <div
                 key={factor.number}
-                className="pricing-reveal py-7 lg:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-5"
+                className="pricing-reveal bp-card-muted p-5 flex flex-col justify-between gap-4"
               >
                 <span className="font-numeric text-[12px] font-medium text-bp-coral">
                   {factor.number}
                 </span>
                 <div>
-                  <h4 className="font-display text-[17px] font-bold tracking-[-0.015em] leading-[1.25] text-bp-black">
+                  <h4 className="font-display text-[16px] font-bold leading-[1.25] text-bp-black">
                     {factor.title}
                   </h4>
-                  <p className="mt-2 text-[14px] leading-[1.6] text-bp-dark">
+                  <p className="mt-1.5 text-[13px] leading-[1.5] text-bp-dark">
                     {factor.description}
                   </p>
                 </div>
@@ -95,79 +83,81 @@ export function Pricing() {
           </div>
         </div>
 
-        {/* 4 Engagement Models — unboxed horizontal editorial ledger (NO identical card grid) */}
-        <div className="mb-20 md:mb-24">
-          <div className="flex items-baseline justify-between gap-4 border-b border-bp-black pb-4">
-            <h3 className="font-display text-[22px] md:text-[26px] font-bold tracking-[-0.025em] text-bp-black">
+        {/* 4 Engagement Models in clean balanced containers */}
+        <div>
+          <div className="flex items-baseline justify-between gap-4 mb-5">
+            <h3 className="font-display text-[19px] font-bold text-bp-black">
               Our engagement models
             </h3>
             <span className="text-[13px] text-bp-medium">Custom proposals only</span>
           </div>
 
-          <div className="divide-y divide-bp-light border-b border-bp-light">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {ENGAGEMENT_MODELS.map((model) => (
               <article
                 key={model.number}
-                className="pricing-reveal group grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-8 md:py-10 items-baseline transition-colors hover:bg-bp-offwhite/60 px-1 md:px-3"
+                className="pricing-reveal bp-card p-7 flex flex-col justify-between gap-6 transition-colors duration-200 hover:border-bp-blue"
               >
-                <span className="md:col-span-1 font-numeric text-[13px] font-medium text-bp-blue">
-                  {model.number}
-                </span>
-                <div className="md:col-span-4">
-                  <h4 className="font-display text-[22px] md:text-[26px] font-bold tracking-[-0.025em] leading-[1.16] text-bp-black">
+                <div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-numeric text-[13px] font-medium text-bp-blue">
+                      {model.number}
+                    </span>
+                    <span className="rounded-lg bg-bp-offwhite px-2.5 py-1 text-[12px] text-bp-dark">
+                      {model.bestFor}
+                    </span>
+                  </div>
+                  <h4 className="mt-4 font-display text-[22px] font-bold tracking-[-0.02em] leading-[1.2] text-bp-black">
                     {model.title}
                   </h4>
-                  <p className="mt-1.5 text-[13px] text-bp-medium">{model.bestFor}</p>
+                  <p className="mt-2 text-[15px] leading-[1.58] text-bp-dark">
+                    {model.description}
+                  </p>
                 </div>
-                <p className="md:col-span-5 text-[15px] md:text-[16px] leading-[1.65] text-bp-dark">
-                  {model.description}
-                </p>
-                <div className="md:col-span-2 md:text-right">
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-bp-coral hover:text-bp-black transition-colors whitespace-nowrap"
-                  >
-                    Discuss
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-                  </a>
-                </div>
+
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-bp-coral hover:text-bp-black transition-colors w-fit"
+                >
+                  Discuss scope
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                </a>
               </article>
             ))}
           </div>
         </div>
 
-        {/* Closing proposal statement band */}
-        <div className="pricing-reveal on-dark relative overflow-hidden bg-bp-black text-bp-white p-8 sm:p-12 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <Noise opacity={0.035} fps={0} size={220} blendMode="overlay" />
+        {/* Compact closing dark proposal container */}
+        <div className="pricing-reveal on-dark relative overflow-hidden rounded-2xl bg-bp-black text-bp-white p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <Noise opacity={0.03} fps={0} size={220} blendMode="overlay" />
 
-          <div className="relative z-10 lg:col-span-8 space-y-5">
-            <h3 className="font-display-tight text-[clamp(2rem,4vw,3.35rem)] font-bold uppercase text-bp-white">
+          <div className="relative z-10 space-y-2.5 max-w-[54ch]">
+            <h3 className="font-display-tight text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold uppercase text-bp-white">
               Let&apos;s discuss your requirements.
             </h3>
-            <p className="max-w-[58ch] text-[16px] md:text-[17px] leading-[1.65] text-bp-light">
-              Every brand has a different journey. Tell us about your business, and our team will
-              create a suitable proposal based on your requirements and objectives.
-            </p>
-            <p className="text-[15px] font-semibold text-bp-white">
+            <p className="text-[15px] text-bp-light">
               No generic packages. No unnecessary add-ons. Just the right solutions for your brand.
             </p>
           </div>
 
-          <div className="relative z-10 lg:col-span-4 flex flex-col lg:items-end gap-4">
-            <Magnet padding={30} magnetStrength={4} maxOffset={10}>
-              <ClickSpark sparkColor={['#FF7A59', '#7AA4FF', '#FBBF24']} sparkSize={9} sparkRadius={22} sparkCount={8} duration={360}>
+          <div className="relative z-10 flex flex-col lg:items-end gap-3 shrink-0">
+            <Magnet padding={28} magnetStrength={4} maxOffset={10}>
+              <ClickSpark
+                sparkColor={['#FF7A59', '#7AA4FF', '#FBBF24']}
+                sparkSize={9}
+                sparkRadius={22}
+                sparkCount={8}
+                duration={360}
+              >
                 <a
                   href="#contact"
-                  className="bp-btn inline-flex h-12 items-center justify-center bg-bp-coral px-8 text-[14px] font-semibold text-bp-white whitespace-nowrap hover:bg-bp-white hover:text-bp-black"
+                  className="bp-btn inline-flex h-12 items-center justify-center rounded-lg bg-bp-coral px-8 text-[14px] font-semibold text-bp-white whitespace-nowrap hover:bg-bp-white hover:text-bp-black"
                 >
                   Get your custom proposal
                 </a>
               </ClickSpark>
             </Magnet>
-            <p className="lg:text-right text-[13px] text-bp-light max-w-[30ch]">
-              Let&apos;s understand your business and find the right way forward.
-            </p>
-            <p className="lg:text-right text-[12px] text-bp-muted">
+            <p className="text-[12px] text-bp-muted">
               {BRAND_NAME} — {BRAND_TAGLINE}
             </p>
           </div>

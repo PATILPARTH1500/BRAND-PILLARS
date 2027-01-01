@@ -19,7 +19,6 @@ export interface FunnelStep {
 export interface CalculationRow {
   metric: string;
   value: string;
-  note?: string;
 }
 
 export interface HospitalDepartment {
@@ -47,7 +46,7 @@ export interface BudgetAllocation {
 
 export interface CaseStudyOverviewRow {
   number: string;
-  id: string;
+  id: 'footwear' | 'hospital' | 'garment';
   title: string;
   platform: string;
   focus: string;
@@ -57,15 +56,15 @@ export interface CaseStudyOverviewRow {
 export const CASE_STUDY_OVERVIEW: CaseStudyOverviewRow[] = [
   {
     number: '01',
-    id: 'case-delhi-footwear',
+    id: 'footwear',
     title: 'Delhi Footwear',
     platform: 'Meta Ads',
-    focus: 'Online sales',
-    headlineMetric: '≈7X ROAS (6.99X calc.)',
+    focus: 'Direct online sales',
+    headlineMetric: '≈7X ROAS',
   },
   {
     number: '02',
-    id: 'case-hospital',
+    id: 'hospital',
     title: 'Hospital',
     platform: 'Meta Ads',
     focus: 'Patient footfall & enquiries',
@@ -73,7 +72,7 @@ export const CASE_STUDY_OVERVIEW: CaseStudyOverviewRow[] = [
   },
   {
     number: '03',
-    id: 'case-local-garment',
+    id: 'garment',
     title: 'Local Garment Business',
     platform: 'Meta + WhatsApp',
     focus: 'Enquiries & daily sales',
@@ -89,50 +88,28 @@ export const DELHI_FOOTWEAR = {
   platform: 'Meta Ads',
   image: '/images/case-footwear.webp',
   imageAlt: 'Vibrant commercial studio photograph of unbranded athletic sneaker in white, coral and royal blue for the Delhi Footwear Meta Ads case study',
-  objective:
-    'Generate consistent footwear sales through Meta Ads while maintaining strong advertising efficiency. The campaign was built around one core metric: purchase, instead of likes, reach or engagement.',
+  objective: 'Drive consistent footwear purchases on Meta Ads while maintaining strong efficiency.',
   strategySummary:
-    'The strategy focused on product-focused creatives, conversion-focused campaigns, relevant audience targeting, continuous creative optimization, budget monitoring and performance analysis.',
+    'Product-focused creatives, conversion campaigns, targeted audiences and ongoing optimization tied strictly to purchases.',
   strategyPoints: [
     'Product-focused creatives',
     'Conversion-focused campaigns',
     'Relevant audience targeting',
     'Continuous creative optimization',
-    'Budget monitoring & performance analysis',
-    'Testing campaigns around actual purchases',
+    'Budget monitoring & analysis',
+    'Tested around actual purchases',
   ],
   metrics: [
-    {
-      label: 'Daily ad spend',
-      value: 3000,
-      prefix: '₹',
-      indianFormat: true,
-    },
-    {
-      label: 'Average selling price',
-      value: 999,
-      prefix: '₹',
-      indianFormat: true,
-    },
-    {
-      label: 'Daily sales (approx.)',
-      value: 21,
-      prefix: '~',
-      suffix: ' pairs',
-    },
-    {
-      label: 'Calculated daily revenue',
-      value: 20979,
-      prefix: '₹',
-      indianFormat: true,
-      sublabel: 'Snapshot: ~₹21K',
-    },
+    { label: 'Daily spend', value: 3000, prefix: '₹', indianFormat: true },
+    { label: 'Avg. price', value: 999, prefix: '₹', indianFormat: true },
+    { label: 'Daily sales', value: 21, prefix: '~', suffix: ' pairs' },
+    { label: 'Daily revenue', value: 20979, prefix: '₹', indianFormat: true, sublabel: 'Snapshot: ~₹21K' },
     {
       label: 'Calculated ROAS',
       value: 6.99,
       suffix: 'X',
       decimals: 2,
-      sublabel: 'Rounded: ≈7X (approx.)',
+      sublabel: 'Rounded: ≈7X approx.',
       accent: true,
     },
   ] as MetricItem[],
@@ -145,16 +122,15 @@ export const DELHI_FOOTWEAR = {
     { metric: 'Rounded ROAS', value: '≈7X (approximately 7X)' },
   ] as CalculationRow[],
   funnel: [
-    { step: '01', title: 'Product Creatives', detail: 'Clear, purchase-oriented footwear visuals' },
-    { step: '02', title: 'Targeted Reach', detail: 'Relevant Meta Ads buyer audiences' },
-    { step: '03', title: 'Conversion Campaign', detail: 'Optimized for purchases, not vanity likes' },
-    { step: '04', title: 'Measurable Orders', detail: '~21 pairs/day at ₹3,000/day ad spend' },
+    { step: '01', title: 'Product Creatives', detail: 'Purchase-led visuals' },
+    { step: '02', title: 'Targeted Reach', detail: 'Relevant Meta buyers' },
+    { step: '03', title: 'Conversion Setup', detail: 'Purchase optimization' },
+    { step: '04', title: 'Orders', detail: '~21 pairs/day' },
   ] as FunnelStep[],
   outcome:
-    'With a controlled ₹3,000/day advertising budget, the campaign generated approximately 21 footwear sales per day at an average selling price of ₹999. Based on those supplied figures, calculated daily revenue is ₹20,979 and calculated ROAS is 6.99X (approximately 7X rounded).',
-  principle: 'The focus was not just getting traffic. It was turning ad spend into measurable sales.',
-  dataNote:
-    'Metrics reflect supplied case-study figures. Daily sales (~21 pairs) and rounded ROAS (≈7X) are marked as approximate. Reported revenue is calculated from supplied inputs and is not independently audited.',
+    'At ₹3,000/day spend, the campaign generated ~21 pairs/day (₹999 ASP), calculated daily revenue of ₹20,979 and 6.99X ROAS (≈7X rounded).',
+  principle: 'Turning ad spend into measurable sales, not vanity likes.',
+  dataNote: 'Supplied figures; ~21 pairs and ≈7X are approximate. Not independently audited revenue.',
   serviceLink: 'Digital Marketing & Growth',
 };
 
@@ -165,13 +141,11 @@ export const HOSPITAL_CASE = {
   subtitle: 'Gastroenterology & Orthopaedics',
   industry: 'Healthcare',
   platform: 'Meta Ads (Facebook & Instagram)',
-  campaignObjectiveTag: 'Brand Awareness & Patient Enquiries',
   image: '/images/case-hospital.webp',
   imageAlt: 'Warm sunlit modern hospital and specialist clinic corridor representing the Hospital healthcare marketing case study',
-  objective:
-    'Increase patient footfall for the Gastroenterology and Orthopaedics departments through awareness campaigns and patient enquiries while improving OPD consultations.',
+  objective: 'Increase patient footfall and OPD consultations for Gastroenterology and Orthopaedics.',
   strategySummary:
-    'Awareness campaigns focused on educating patients, building trust in specialist doctors, and increasing OPD consultations. Patients requiring advanced treatment were admitted to the IPD after medical evaluation.',
+    'Patient education and specialist awareness campaigns on Meta Ads driving OPD visits and subsequent medical evaluations.',
   departments: [
     {
       id: 'gastro',
@@ -205,17 +179,14 @@ export const HOSPITAL_CASE = {
     },
   ] as HospitalDepartment[],
   funnel: [
-    { step: '01', title: 'Meta Awareness', detail: 'Educational campaigns building specialist trust' },
-    { step: '02', title: 'OPD Consultations', detail: '50 Gastro / 30 Ortho patient visits' },
-    { step: '03', title: 'Medical Evaluation', detail: 'Clinical assessment by specialist doctors' },
-    { step: '04', title: 'IPD Admissions', detail: '8 Gastro (16%) / 6 Ortho (20%) where required' },
+    { step: '01', title: 'Meta Awareness', detail: 'Specialist trust content' },
+    { step: '02', title: 'OPD Visits', detail: '50 Gastro / 30 Ortho' },
+    { step: '03', title: 'Medical Review', detail: 'Doctor evaluation' },
+    { step: '04', title: 'IPD Admissions', detail: '8 (16%) / 6 (20%)' },
   ] as FunnelStep[],
-  outcome:
-    'The campaigns generated qualified OPD consultations across both specialist departments (₹40,000 ad spend each) and supported patient awareness leading to medical evaluations and reported department revenue of ₹9,00,000 (Gastroenterology, 22.5X ROAS) and ₹3,60,000 (Orthopaedics, 9X ROAS).',
   healthcareDisclaimer:
-    'Healthcare marketing disclaimer: This is presented strictly as a healthcare awareness and enquiry case study. Advertising does not determine medical treatment, clinical decisions, or guarantee patient outcomes. All IPD admissions followed independent medical evaluation.',
-  dataNote:
-    'Reported revenue figures (₹9,00,000 and ₹3,60,000) reflect the supplied case-study material and are not independently audited financial statements.',
+    'Healthcare disclaimer: Awareness case study only. Advertising does not determine medical treatment or guarantee patient outcomes.',
+  dataNote: 'Reported revenue (₹9,00,000 and ₹3,60,000) is supplied data, not independently audited.',
   serviceLink: 'Digital Marketing & Growth',
 };
 
@@ -224,13 +195,12 @@ export const LOCAL_GARMENT = {
   number: '03',
   title: 'Local Garment Business',
   industry: 'Fashion & Retail',
-  platform: 'Meta Ads (Facebook & Instagram) + WhatsApp Marketing',
+  platform: 'Meta Ads + WhatsApp Marketing',
   image: '/images/case-garment.webp',
   imageAlt: 'Sunlit modern fashion boutique displaying coral, cobalt blue, amber and ivory cotton outfits representing the Local Garment Business case study',
-  objective:
-    'Increase product enquiries and generate consistent daily sales using Meta Ads and WhatsApp Marketing.',
+  objective: 'Increase product enquiries and consistent daily sales via Meta Ads and WhatsApp.',
   strategySummary:
-    'Instead of sending users to a website, customers were directed to WhatsApp, where they explored the latest collection, received pricing and size details, and completed their purchase through personalized conversations.',
+    'Directed shoppers straight to WhatsApp to browse collections, check sizes and pricing, and complete orders via chat.',
   dailySpend: '₹1,500',
   allocations: [
     { label: 'Awareness', amount: '₹300/day', sharePercent: 20, tone: 'blue' },
@@ -243,43 +213,13 @@ export const LOCAL_GARMENT = {
     'Product Carousel Ads',
   ],
   metrics: [
-    {
-      label: 'Product checks',
-      displayText: '490–530',
-    },
-    {
-      label: 'WhatsApp leads',
-      displayText: '50–60',
-    },
-    {
-      label: 'Daily sales',
-      value: 5,
-    },
-    {
-      label: 'Cost per sale',
-      value: 300,
-      prefix: '₹',
-      indianFormat: true,
-    },
-    {
-      label: 'Average order value',
-      value: 2000,
-      prefix: '₹',
-      indianFormat: true,
-    },
-    {
-      label: 'Daily revenue',
-      value: 10000,
-      prefix: '₹',
-      indianFormat: true,
-    },
-    {
-      label: 'Calculated ROAS',
-      value: 6.67,
-      suffix: 'X',
-      decimals: 2,
-      accent: true,
-    },
+    { label: 'Product checks', displayText: '490–530' },
+    { label: 'WhatsApp leads', displayText: '50–60' },
+    { label: 'Daily sales', value: 5 },
+    { label: 'Cost per sale', value: 300, prefix: '₹', indianFormat: true },
+    { label: 'Avg. order value', value: 2000, prefix: '₹', indianFormat: true },
+    { label: 'Daily revenue', value: 10000, prefix: '₹', indianFormat: true },
+    { label: 'ROAS', value: 6.67, suffix: 'X', decimals: 2, accent: true },
   ] as MetricItem[],
   calculationTable: [
     { metric: 'Daily Advertising Spend', value: '₹1,500 (₹300 + ₹900 + ₹300)' },
@@ -292,17 +232,14 @@ export const LOCAL_GARMENT = {
     { metric: 'ROAS', value: '6.67X (₹10,000 ÷ ₹1,500)' },
   ] as CalculationRow[],
   funnel: [
-    { step: '01', title: 'Local Awareness', detail: '₹300/day discovery reach in local market' },
-    { step: '02', title: 'Product Interest', detail: '490–530 product checks from creatives' },
-    { step: '03', title: 'WhatsApp Enquiry', detail: '50–60 leads driven at ₹900/day allocation' },
-    { step: '04', title: 'Personalized Chat', detail: 'Collection browsing, pricing & size support' },
-    { step: '05', title: 'Purchase', detail: '5 daily orders · ₹10,000 revenue · 6.67X ROAS' },
+    { step: '01', title: 'Awareness', detail: '₹300/day reach' },
+    { step: '02', title: 'Interest', detail: '490–530 checks' },
+    { step: '03', title: 'WhatsApp', detail: '50–60 leads' },
+    { step: '04', title: 'Conversation', detail: 'Sizes & pricing' },
+    { step: '05', title: 'Purchase', detail: '5 orders/day' },
   ] as FunnelStep[],
-  outcome:
-    'This direct Meta-to-WhatsApp funnel helped generate consistent daily orders (5/day at ₹300 cost per sale, ₹2,000 average order value, ₹10,000 daily revenue and 6.67X ROAS) while keeping customer acquisition straightforward and conversational.',
   durationNote:
-    'Duration note from source PDF: Page 7 lists a 30-day campaign duration, while Page 8 notes the result was achieved after 2 months of testing different ad campaigns and Meta training. These two source references are shown separately and not merged into a single duration.',
-  dataNote:
-    'All figures reflect supplied case-study material and are not independently audited revenue statements.',
+    'Source PDF notes a 30-day campaign duration (p.7) and separately states results followed 2 months of testing and Meta training (p.8).',
+  dataNote: 'Supplied figures; not independently audited revenue.',
   serviceLink: 'Digital Marketing & Growth',
 };

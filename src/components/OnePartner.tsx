@@ -21,15 +21,15 @@ export function OnePartner() {
 
     const ctx = gsap.context(() => {
       gsap.from('.partner-reveal', {
-        y: 22,
+        y: 20,
         opacity: 0,
-        duration: 0.72,
-        stagger: 0.055,
+        duration: 0.65,
+        stagger: 0.045,
         ease: 'power3.out',
         clearProps: 'transform',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 74%',
+          start: 'top 76%',
           once: true,
         },
       });
@@ -42,32 +42,23 @@ export function OnePartner() {
     <section
       id="solutions"
       ref={sectionRef}
-      className="on-dark relative overflow-hidden bg-bp-black text-bp-white py-24 md:py-32 lg:py-36 border-t border-bp-dark"
+      className="on-dark relative overflow-hidden bg-bp-black text-bp-white py-20 md:py-28 border-t border-bp-dark"
     >
-      <Noise opacity={0.035} fps={0} size={220} blendMode="overlay" />
+      <Noise opacity={0.03} fps={0} size={220} blendMode="overlay" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end pb-14 md:pb-16 border-b border-bp-dark">
-          <div className="lg:col-span-8">
-            <h2 className="partner-reveal font-display-tight text-[clamp(2.3rem,5vw,4.6rem)] font-bold uppercase text-bp-white">
-              One partner. Multiple digital solutions.
-            </h2>
-          </div>
-
-          <div className="lg:col-span-4 space-y-4">
-            <p className="partner-reveal text-[16px] leading-[1.64] text-bp-light">
-              Your brand needs more than individual services. It needs the right combination of
-              creativity, technology, strategy and marketing.
-            </p>
-            <p className="partner-reveal text-[15px] leading-[1.62] text-bp-muted">
-              At {BRAND_NAME}, we bring these elements together to create digital experiences and
-              growth opportunities that move your business forward.
-            </p>
-          </div>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+          <h2 className="partner-reveal font-display-tight text-[clamp(2rem,4.2vw,3.6rem)] font-bold uppercase text-bp-white">
+            One partner. Multiple digital solutions.
+          </h2>
+          <p className="partner-reveal max-w-[40ch] text-[15px] leading-[1.6] text-bp-light">
+            Creativity, technology, strategy and marketing aligned to move your brand forward.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-bp-dark">
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 border-b lg:border-b-0 lg:border-r border-bp-dark">
+        {/* Single clean container divided internally by spacing (no heavy nested border soup) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {SERVICE_CATEGORIES.map((item) => {
               const isActive = item.number === focusedNumber;
               return (
@@ -77,18 +68,12 @@ export function OnePartner() {
                   onMouseEnter={() => setFocusedNumber(item.number)}
                   onFocus={() => setFocusedNumber(item.number)}
                   onClick={() => setFocusedNumber(item.number)}
-                  className={`partner-reveal relative flex flex-col justify-between p-6 md:p-8 border-b border-r border-bp-dark text-left transition-colors duration-200 cursor-pointer ${
+                  className={`partner-reveal flex flex-col justify-between rounded-xl border p-5 md:p-6 text-left transition-colors duration-200 cursor-pointer ${
                     isActive
-                      ? 'bg-bp-charcoal text-bp-white'
-                      : 'bg-bp-black text-bp-light/75 hover:bg-bp-charcoal/60 hover:text-bp-white'
+                      ? 'bg-bp-charcoal border-bp-amber-soft text-bp-white'
+                      : 'bg-bp-charcoal/45 border-bp-dark text-bp-light hover:bg-bp-charcoal hover:text-bp-white'
                   } ${item.number === '07' ? 'sm:col-span-2' : ''}`}
                 >
-                  <span
-                    className={`absolute top-0 left-0 h-[2px] w-full bg-bp-amber-soft origin-left transition-transform duration-300 ${
-                      isActive ? 'scale-x-100' : 'scale-x-0'
-                    }`}
-                    aria-hidden="true"
-                  />
                   <span
                     className={`font-numeric text-[12px] ${
                       isActive ? 'text-bp-amber-soft' : 'text-bp-muted'
@@ -96,7 +81,7 @@ export function OnePartner() {
                   >
                     {item.number}
                   </span>
-                  <p className="mt-6 font-display text-[19px] md:text-[21px] font-bold tracking-[-0.02em] leading-[1.2]">
+                  <p className="mt-4 font-display text-[18px] md:text-[19px] font-bold tracking-[-0.02em] leading-[1.25]">
                     {item.title}
                   </p>
                 </button>
@@ -104,38 +89,40 @@ export function OnePartner() {
             })}
           </div>
 
-          <div className="lg:col-span-4 flex flex-col justify-between p-7 md:p-10 bg-bp-charcoal/45">
-            <div className="space-y-4">
+          <div className="lg:col-span-4 rounded-2xl border border-bp-dark bg-bp-charcoal p-7 md:p-8 flex flex-col justify-between gap-10">
+            <div className="space-y-3" aria-live="polite">
               <span className="font-numeric text-[12px] text-bp-amber-soft">
                 {activeItem.number} / 07
               </span>
-              <h3 className="font-display text-[24px] md:text-[26px] font-bold tracking-[-0.025em] leading-[1.14] text-bp-white">
+              <h3 className="font-display text-[24px] font-bold tracking-[-0.02em] leading-[1.16] text-bp-white">
                 {activeItem.title}
               </h3>
-              <p className="text-[15px] leading-[1.66] text-bp-light">
+              <p className="text-[15px] leading-[1.6] text-bp-light">
                 {activeItem.systemRole}
               </p>
             </div>
 
-            <div className="mt-12 pt-8 border-t border-bp-dark space-y-5">
-              <p className="font-display text-[22px] font-bold tracking-[-0.02em] leading-[1.2] text-bp-white">
+            <div className="pt-6 border-t border-bp-dark space-y-4">
+              <p className="font-display text-[20px] font-bold leading-[1.25] text-bp-white">
                 Let&apos;s build your brand&apos;s next chapter.
               </p>
-              <p className="text-[14px] leading-[1.6] text-bp-light">
-                Have a business idea, a growing brand or a vision waiting to become reality?
-                Let&apos;s work together to make it happen.
-              </p>
-              <Magnet padding={30} magnetStrength={4} maxOffset={10}>
-                <ClickSpark sparkColor={['#FF7A59', '#7AA4FF', '#FBBF24']} sparkSize={8} sparkRadius={20} sparkCount={7} duration={340}>
+              <Magnet padding={28} magnetStrength={4} maxOffset={10}>
+                <ClickSpark
+                  sparkColor={['#FF7A59', '#7AA4FF', '#FBBF24']}
+                  sparkSize={8}
+                  sparkRadius={20}
+                  sparkCount={7}
+                  duration={340}
+                >
                   <a
                     href="#contact"
-                    className="bp-btn inline-flex h-11 items-center justify-center bg-bp-coral px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-white hover:text-bp-black"
+                    className="bp-btn inline-flex h-11 items-center justify-center rounded-lg bg-bp-coral px-6 text-[13px] font-semibold text-bp-white hover:bg-bp-white hover:text-bp-black"
                   >
                     Get your custom proposal
                   </a>
                 </ClickSpark>
               </Magnet>
-              <p className="pt-2 text-[12px] text-bp-muted">
+              <p className="text-[12px] text-bp-muted">
                 {BRAND_NAME} — {BRAND_TAGLINE}
               </p>
             </div>

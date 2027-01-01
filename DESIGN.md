@@ -2,13 +2,18 @@
 
 Single source of truth for the Brand Pillars Studios web interface. Read this file before modifying any component, token, or visual layout.
 
+## Installed Design Skills
+
+- **`better-design`** (`Moddingflow/better-design`) — tokens, contrast validation (`validate_design.py`), anti-slop catalog.
+- **`impeccable`** (`pbakaus/impeccable`) — `craft-floor`, `distill` (copy/UI reduction), `clarify`.
+- **`web-design-guidelines`** (`vercel-labs/agent-skills`) — accessibility, focus, forms, typography, image CLS, motion rules.
+
 ## Direction
 
-**Concept:** A Vibrant Studio Editorial showcase for an Indian digital growth and creative agency founded in 2019 — warm sunlit ivory and deep midnight indigo neutrals paired with an intentional coral, cobalt blue, emerald teal, and amber accent system, anchored by bright, relatable full-color commercial studio photography.
+**Concept:** A Vibrant Studio Editorial showcase for an Indian digital growth and creative agency founded in 2019 — warm sunlit ivory and deep midnight indigo neutrals, structured rounded containers, crisp coral/cobalt/teal/amber accents, full-color commercial studio photography, and tight, scannable copy.
 
-- **Target qualities:** Energetic yet disciplined, editorial precision, commercial clarity for Indian business owners, authentic agency warmth.
-- **Avoided qualities:** Stark monochrome concrete monotony, purple-pink AI gradients, floating orbs, decorative uppercase eyebrow clutter, mixed-color words inside headings, fake metrics or mock dashboards.
-- **Motion character:** Weighted architectural settle (`cubic-bezier(0.22, 1, 0.36, 1)`) driven by GSAP + ScrollTrigger for page choreography and selected React Bits components for micro-interactions. Press feedback responds within 90 ms; reduced motion replaces spatial movement with static or instant opacity changes.
+- **Target qualities:** Concise, energetic yet disciplined, scannable containers, commercial clarity for Indian business owners.
+- **Avoided qualities:** Walls of text, nested boxes inside boxes, decorative uppercase eyebrows, one-sided border stripes on rounded cards, purple-pink AI gradients, fake metrics or mock dashboards.
 
 ## Fonts
 
@@ -17,91 +22,43 @@ Bundled locally via `@fontsource` (Latin subsets only, `font-display: swap`).
 | Role | Family | Weights | Usage |
 | --- | --- | --- | --- |
 | Display | `Space Grotesk` | 500, 600, 700 | Hero H1, section headings, major titles, `2019` anchor |
-| Body / UI | `DM Sans` | 400, 500, 600 | Prose, navigation links, buttons, form labels, descriptions, metadata labels |
-| Numeric / Data | `Geist Mono` | 400, 500 | Strictly numbers, currency (`₹`), ROAS, percentages, formulas, years, index numerals (`01`–`11`) |
-
-**Rule:** `Geist Mono` must never be used as a costume on ordinary text labels or prose.
-
-## Type Scale
-
-| Role | Size | Line Height | Tracking | Weight |
-| --- | --- | --- | --- | --- |
-| Display Hero | `clamp(2.25rem, 4.55vw, 4.45rem)` | `0.98` | `-0.04em` | 700 |
-| Section H2 | `clamp(2.2rem, 4.4vw, 3.85rem)` | `0.98` | `-0.035em` | 700 |
-| Sub-heading H3 | `clamp(1.35rem, 2.2vw, 2rem)` | `1.15` | `-0.025em` | 700 |
-| Lead Body | `18px`–`20px` | `1.6` | `0` | 400 |
-| Body | `15px`–`16px` | `1.65` | `0` | 400 |
-| UI Label / Nav | `13px`–`14px` | `1.3` | `0` | 500 |
-| Numeric Caption | `11px`–`12px` | `1.4` | `0.02em` | 500 (tabular-nums) |
+| Body / UI | `DM Sans` | 400, 500, 600 | Prose, navigation, buttons, form labels, metadata |
+| Numeric / Data | `Geist Mono` | 400, 500 | Strictly numbers, currency (`₹`), ROAS, percentages, formulas, years, indices |
 
 ## Color System
 
-Closed palette tokens declared in `src/index.css` `@theme`:
+Closed palette tokens declared in `src/index.css` (`19/19` declared contrast pairs WCAG AA `>= 4.5:1`):
 
 | Token | Hex | Role |
 | --- | --- | --- |
 | `--color-bp-black` | `#0f1020` | Primary ink on light; full-bleed midnight indigo dark bands |
-| `--color-bp-charcoal` | `#1a1c33` | Raised dark surface (panels, interactive rows on dark) |
-| `--color-bp-dark` | `#2c2e45` | Hairline borders on dark; strong secondary body copy |
+| `--color-bp-charcoal` | `#1a1c33` | Raised dark surface containers |
+| `--color-bp-dark` | `#2c2e45` | Hairline borders on dark; strong body copy on light |
 | `--color-bp-medium` | `#585b73` | Accessible muted text on light |
 | `--color-bp-muted` | `#a6aac2` | Accessible muted text on `#0f1020` |
-| `--color-bp-light` | `#e2dfd6` | Warm hairline borders and rules on light canvas |
+| `--color-bp-light` | `#e2dfd6` | Warm hairline borders on light canvas |
 | `--color-bp-offwhite` | `#f5f2eb` | Alternating subtle warm tonal section surface |
 | `--color-bp-white` | `#fffdf9` | Primary warm studio canvas; ink on dark bands |
-| `--color-bp-coral` | `#c62e18` | Primary vibrant action accent on light (CTAs, active nav, focus rings, key markers) |
-| `--color-bp-coral-soft` | `#ff7a59` | High-contrast coral accent on dark bands |
-| `--color-bp-blue` | `#2457f5` | Cobalt secondary accent on light (services, web origin, hospital case study, engagement models) |
-| `--color-bp-blue-soft` | `#7aa4ff` | High-contrast cobalt accent on dark bands |
-| `--color-bp-teal` | `#0a7e73` | Emerald teal accent on light (WhatsApp CTA, garment case study leads allocation) |
-| `--color-bp-teal-soft` | `#2dd4bf` | High-contrast teal accent on dark bands |
-| `--color-bp-amber` | `#b45309` | Warm amber accent on light |
-| `--color-bp-amber-soft` | `#fbbf24` | High-contrast marigold amber accent on dark bands (timeline, focus ring on dark, One Partner) |
+| `--color-bp-coral` | `#c62e18` | Primary vibrant action accent on light (`5.43:1` w/ white, `4.94:1` on offwhite) |
+| `--color-bp-coral-soft` | `#ff7a59` | Coral accent on dark bands (`7.33:1`) |
+| `--color-bp-blue` | `#2457f5` | Cobalt secondary accent on light (`5.50:1` w/ white) |
+| `--color-bp-blue-soft` | `#7aa4ff` | Cobalt accent on dark bands (`7.69:1`) |
+| `--color-bp-teal` | `#0a7e73` | Emerald teal accent on light (`4.87:1` w/ white — WhatsApp, Garment leads) |
+| `--color-bp-teal-soft` | `#2dd4bf` | Teal accent on dark bands (`10.12:1`) |
+| `--color-bp-amber` | `#b45309` | Warm amber accent on light (`4.94:1`) |
+| `--color-bp-amber-soft` | `#fbbf24` | Marigold amber accent on dark bands (`11.28:1`) |
 
-**Prohibited color patterns:** No purple-pink AI gradients, no neon glows, no colored words randomly injected inside section headings.
+## Container & Radius System
 
-## Photography
+Consistent hierarchy — declare elevation once (border + surface shift, no heavy drop shadows on bordered cards):
 
-- Full-color, bright, sunlit, relatable commercial studio photography (never monochrome concrete or abstract brutalism).
-- Stored as optimized RGB WebP (`quality=84, method=6`, max width `1280px`) in `public/images/` via `.bp-photo` (zero grayscale filters).
-- Zero garbled embedded text, brand logos, or watermarks.
+- **Outer showcase / Bento containers:** `rounded-2xl` (`16px`) — `.bp-card` / `.bp-card-dark`
+- **Inner grid tiles / Metric cells / Accordion items:** `rounded-xl` (`12px`) — `.bp-card-muted` or `bg-bp-white border border-bp-light rounded-xl`
+- **Buttons / Inputs / Tabs / Badges:** `rounded-lg` (`8px`)
+- **Drawers:** `rounded-l-2xl` (`overscroll-behavior: contain`)
 
-## Spacing & Layout
+## Copy Budget & Facts
 
-- Base spacing unit: `4px` (scale: `4, 8, 12, 16, 24, 32, 48, 64, 96, 128`).
-- Max container width: `1440px` (`px-6 md:px-10 lg:px-14`).
-- Section vertical rhythm: `py-20 md:py-28 lg:py-32`.
-- Breakpoints: mobile `390px`, tablet `768px`, laptop `1024px`, desktop `1440px`.
-
-## Shape, Borders & Depth
-
-- Sharp architectural corners (`0px` default radius across plates, inputs, drawers, and buttons).
-- Separation via `1px` hairlines (`#E2DFD6` on light, `#2C2E45` on dark) and tonal plane shifts (`#FFFDF9` / `#F5F2EB` / `#0F1020`).
-- Shadows reserved strictly for floating overlays/drawers; zero colored glow shadows.
-
-## Components
-
-- **Primary Button:** Height `48px` (`h-12`), horizontal padding `28px`, sentence-case `14px` semibold, `#C62E18` background / `#FFFDF9` text (hover: `#0F1020` on light or `#FFFDF9`/`#0F1020` on dark), instant tactile press feedback (`active:scale-[0.975]`).
-- **WhatsApp Action:** `#0A7E73` emerald teal background / `#FFFDF9` text.
-- **Secondary Action:** Plain text link with architectural bottom underline that shifts to `#C62E18` on hover.
-- **Form Inputs:** Transparent background, `1px` bottom border (`#2C2E45` on dark, focus `#FF7A59`), persistent sentence-case label above input, error message directly beneath.
-- **Icons:** `lucide-react`, stroke `1.75`, sizes `14px`–`20px`.
-
-## Selected React Bits Components (`src/components/reactbits/`)
-
-1. `SplitText.tsx` — Masked GSAP hero typography entrance.
-2. `ScrollReveal.tsx` — Editorial scroll-linked statement transition.
-3. `Magnet.tsx` — Pointer-responsive magnetic pull on primary CTAs (desktop pointer-fine only).
-4. `ClickSpark.tsx` — Subtle coral/cobalt/marigold micro-spark feedback on primary proposal CTA clicks.
-5. `Noise.tsx` — Faint architectural grain texture inside dark signature bands (`opacity: 0.035`, `fps: 0`).
-
-## Motion Rules
-
-- GSAP + `ScrollTrigger` own page-level entrances, image reveals, and timeline progress lines (`scaleX`).
-- Framer Motion (`framer-motion`) owns state transitions: accordion/tab panels, `layoutId` active indicators, and slide-over drawers.
-- Zero `transition: all`. Animate `transform`, `opacity`, and `clip-path` only.
-- `prefers-reduced-motion: reduce` disables spatial movement and counters immediately while retaining state feedback.
-
-## Voice & Copy
-
-- Written in natural, straightforward Indian business English.
-- Preserve every official fact verbatim: founded `2019`, founder `Hassan`, tagline `Building Brands. Creating Possibilities. Driving Growth.`, all 7 service categories, all 11 industries, custom proposal model (zero fabricated rupee packages), and all 3 supplied PDF case studies with exact figures and disclaimers.
+- Keep section intros ≤ 1 concise sentence; keep card/item descriptions ≤ 15 words.
+- Never repeat headings inside subtitles or drop decorative eyebrows above headings.
+- Preserve verbatim: founded `2019`, founder `Hassan`, tagline `Building Brands. Creating Possibilities. Driving Growth.`, all 11 industries, all 7 service categories (49 services), zero fabricated rupee prices, and all 3 supplied PDF case studies with exact figures and disclaimers.

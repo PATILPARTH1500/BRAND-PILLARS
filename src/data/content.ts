@@ -5,7 +5,6 @@ export interface NavItem {
 
 export interface JourneyStage {
   period: string;
-  label: string;
   title: string;
   description: string;
   highlight?: boolean;
@@ -45,7 +44,6 @@ export interface ContactChannel {
   label: string;
   value: string;
   href: string;
-  note: string;
 }
 
 export const BRAND_NAME = 'Brand Pillars Studios';
@@ -65,32 +63,24 @@ export const NAV_ITEMS: NavItem[] = [
 export const JOURNEY_STAGES: JourneyStage[] = [
   {
     period: '2019',
-    label: 'The First Step',
-    title: 'A simple vision from home',
-    description:
-      'Every big journey begins with a small step. Ours began in 2019 with a clear goal — helping businesses build their identity in the digital world through reliable website development.',
+    title: 'Started from home',
+    description: 'Launched with a focus on helping businesses establish their identity via website development.',
   },
   {
-    period: '2019 — 2021',
-    label: 'Early Foundation',
-    title: 'Two years of hands-on building',
-    description:
-      'Working independently from home, we built our early client base through freelancing, personal connections and word-of-mouth referrals. Each website project sharpened our understanding of real business challenges and market visibility.',
+    period: '2019–2021',
+    title: 'Built through referrals',
+    description: 'Grew independently through freelancing, personal connections and word-of-mouth website projects.',
   },
   {
     period: 'Next Chapter',
-    label: 'A Bigger Vision',
-    title: 'Hassan introduces digital marketing',
-    description:
-      'Our Founder, Hassan, envisioned moving beyond website development alone — helping businesses grow through digital platforms, creative communication and strategic marketing. That vision laid the foundation for Brand Pillars Studios.',
+    title: 'Hassan added digital marketing',
+    description: 'Founder Hassan expanded beyond websites into digital platforms, creative content and strategic marketing.',
     highlight: true,
   },
   {
     period: 'Today',
-    label: 'Full-Service Agency',
-    title: 'One partner for digital growth',
-    description:
-      'Today, Brand Pillars Studios brings together digital marketing, website and app development, branding, creative production, influencer marketing and platform growth solutions under one roof.',
+    title: 'Full-service growth agency',
+    description: 'Marketing, websites, apps, branding, production and creator growth unified under one roof.',
   },
 ];
 
@@ -112,8 +102,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     number: '01',
     title: 'Digital Marketing & Growth',
-    description:
-      'We create strategic digital marketing campaigns that help businesses increase visibility, connect with potential customers, and generate meaningful business opportunities.',
+    description: 'Targeted campaigns built to increase visibility, reach buyers and drive enquiries.',
     services: [
       'Digital Marketing Strategy',
       'Social Media Marketing (SMM)',
@@ -126,13 +115,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
     image: '/images/service-marketing.webp',
     imageAlt: 'Bright sunlit digital marketing desk with laptop analytics charts, smartphone and coffee cup',
-    systemRole: 'Drives targeted visibility, qualified enquiries and sustained audience demand.',
+    systemRole: 'Drives targeted visibility, qualified enquiries and sustained demand.',
   },
   {
     number: '02',
     title: 'Creative & Content Production',
-    description:
-      "We create engaging and impactful content that communicates your brand's message, captures attention, and builds meaningful connections with your audience.",
+    description: 'Scroll-stopping content and video designed to express your brand clearly.',
     services: [
       'Social Media Content Creation',
       'Professional Video Production',
@@ -144,13 +132,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
     image: '/images/service-creative.webp',
     imageAlt: 'Modern creative content production studio with camera, lighting and colorful backdrops',
-    systemRole: 'Translates strategy into stories, visuals and campaigns people remember.',
+    systemRole: 'Turns strategy into visuals, stories and ads people remember.',
   },
   {
     number: '03',
     title: 'Search Engine & Online Visibility',
-    description:
-      'We help brands improve their online discoverability and establish a stronger presence across search engines, local searches, and AI-powered platforms.',
+    description: 'Higher discoverability across Google search, local listings and AI-powered platforms.',
     services: [
       'Search Engine Optimization (SEO)',
       'Local SEO',
@@ -162,13 +149,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
     image: '/images/service-branding.webp',
     imageAlt: 'Colorful brand identity flat-lay representing search visibility and brand positioning',
-    systemRole: 'Places your business clearly in front of search, local and AI-driven discovery.',
+    systemRole: 'Puts your business in front of active search and local buyers.',
   },
   {
     number: '04',
     title: 'Website & App Development',
-    description:
-      'We design and develop modern, responsive, and user-friendly digital platforms that help businesses establish credibility, connect with customers, and grow online.',
+    description: 'Fast, responsive websites and apps built for credibility and online growth.',
     services: [
       'Business Website Development',
       'E-commerce Website Development',
@@ -179,16 +165,15 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Website Maintenance & Optimization',
     ],
     isOrigin: true,
-    originNote: 'Where Brand Pillars Studios began in 2019',
+    originNote: 'Core origin since 2019',
     image: '/images/service-web.webp',
     imageAlt: 'Contemporary web and app design desk with wide monitor displaying colorful interface blocks',
-    systemRole: 'Our foundational craft since 2019 — reliable platforms built for credibility and conversion.',
+    systemRole: 'Our 2019 foundation — dependable platforms built to convert.',
   },
   {
     number: '05',
     title: 'Branding & Personal Branding',
-    description:
-      'We help businesses and individuals build distinctive brand identities that communicate their vision, establish credibility, and create a lasting impression.',
+    description: 'Distinctive identities for businesses and founders that earn instant trust.',
     services: [
       'Brand Identity Development',
       'Logo & Visual Identity Design',
@@ -200,13 +185,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
     image: '/images/service-branding.webp',
     imageAlt: 'Vibrant coral, cobalt blue and marigold stationery cards and color swatch fan on light oak desk',
-    systemRole: 'Defines how your brand looks, speaks and earns instant trust in the market.',
+    systemRole: 'Defines how your brand looks, speaks and stands apart.',
   },
   {
     number: '06',
     title: 'Influencer & Creator Marketing',
-    description:
-      'We connect brands with relevant creators and influencers to build authentic collaborations, increase brand awareness, and reach engaged audiences.',
+    description: 'Authentic creator collaborations that expand reach with engaged audiences.',
     services: [
       'Influencer Marketing',
       'Creator Collaborations',
@@ -217,13 +201,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
     image: '/images/service-creative.webp',
     imageAlt: 'Bright creative production studio with vibrant backdrops for creator and influencer campaigns',
-    systemRole: 'Extends brand trust through relevant voices and community-driven content.',
+    systemRole: 'Builds trust through relevant voices and authentic content.',
   },
   {
     number: '07',
     title: 'Marketplace & Digital Platform Marketing',
-    description:
-      'We help businesses expand their reach across leading digital platforms through targeted advertising, content strategies, and marketplace growth solutions.',
+    description: 'Targeted growth across Amazon, Flipkart, YouTube and Spotify.',
     services: [
       'Amazon & Flipkart Marketing',
       'Marketplace Advertising',
@@ -235,7 +218,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
     image: '/images/service-marketing.webp',
     imageAlt: 'Modern marketing workstation representing marketplace, video and digital platform growth',
-    systemRole: 'Expands commercial reach across marketplaces, video and audio platforms.',
+    systemRole: 'Scales reach across marketplaces, video and audio channels.',
   },
 ];
 
@@ -243,27 +226,27 @@ export const INVESTMENT_FACTORS: InvestmentFactor[] = [
   {
     number: '01',
     title: 'Business Requirements',
-    description: 'Understanding your industry, business model, and objectives.',
+    description: 'Your industry, model and goals.',
   },
   {
     number: '02',
     title: 'Scope of Work',
-    description: 'Services, platforms, and deliverables involved.',
+    description: 'Services, platforms and deliverables.',
   },
   {
     number: '03',
     title: 'Marketing Strategy',
-    description: 'Campaign planning, creative direction, and execution requirements.',
+    description: 'Planning, creatives and execution.',
   },
   {
     number: '04',
     title: 'Project Complexity',
-    description: 'The resources, expertise, and time required.',
+    description: 'Time, expertise and resources.',
   },
   {
     number: '05',
     title: 'Growth Objectives',
-    description: 'Your desired outcomes and long-term business goals.',
+    description: 'Desired outcomes and scale.',
   },
 ];
 
@@ -271,36 +254,31 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     number: '01',
     title: 'Monthly Retainers',
-    description:
-      'For businesses looking for consistent marketing, creative services, and ongoing digital growth support.',
-    bestFor: 'Ongoing Growth & Visibility',
+    description: 'Ongoing marketing, creatives and consistent digital growth support.',
+    bestFor: 'Ongoing growth',
   },
   {
     number: '02',
     title: 'Project-Based Pricing',
-    description:
-      'For specific projects such as website development, app development, branding, and creative production.',
-    bestFor: 'Defined Launches & Builds',
+    description: 'Fixed scope for websites, apps, branding or creative production.',
+    bestFor: 'Defined launches',
   },
   {
     number: '03',
     title: 'Performance Marketing Management',
-    description:
-      'Customized management plans for Meta Ads, Google Ads, lead generation, and advertising campaigns.',
-    bestFor: 'Targeted Paid Acquisition',
+    description: 'Custom plans for Meta Ads, Google Ads and lead generation.',
+    bestFor: 'Paid acquisition',
   },
   {
     number: '04',
     title: 'Complete Digital Growth Solutions',
-    description:
-      'Integrated solutions combining multiple services to build and strengthen your overall digital presence.',
-    bestFor: 'End-to-End Brand Partnership',
+    description: 'Integrated multi-service execution across your entire digital presence.',
+    bestFor: 'End-to-end partner',
   },
 ];
 
 /**
  * Contact details are intentional placeholders until official Brand Pillars Studios details are supplied.
- * Update once here to reflect across the Contact section, WhatsApp buttons, and Footer.
  */
 export const CONTACT_EMAIL = 'hello@brandpillarsstudios.placeholder';
 export const WHATSAPP_DISPLAY = '+91 00000 00000';
@@ -312,25 +290,21 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     label: 'WhatsApp',
     value: WHATSAPP_DISPLAY,
     href: WHATSAPP_DEFAULT_URL,
-    note: 'Replace with official WhatsApp number',
   },
   {
     label: 'Email',
     value: CONTACT_EMAIL,
     href: `mailto:${CONTACT_EMAIL}`,
-    note: 'Placeholder email',
   },
   {
     label: 'Instagram',
     value: '@brandpillarsstudios.placeholder',
     href: 'https://instagram.com/',
-    note: 'Replace with Instagram handle',
   },
   {
     label: 'LinkedIn',
     value: 'linkedin.com/company/brand-pillars-studios-placeholder',
     href: 'https://linkedin.com/',
-    note: 'Replace with LinkedIn URL',
   },
 ];
 

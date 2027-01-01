@@ -15,9 +15,9 @@ export function About() {
 
     const ctx = gsap.context(() => {
       gsap.from('.about-reveal', {
-        y: 24,
+        y: 22,
         opacity: 0,
-        duration: 0.78,
+        duration: 0.72,
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform',
@@ -36,132 +36,80 @@ export function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="bg-bp-white py-24 md:py-32 lg:py-36 border-t border-bp-light"
+      className="bg-bp-offwhite py-20 md:py-28 border-t border-bp-light"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        {/* Monumental editorial header + real 2019 establishment anchor */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-14 md:pb-20 border-b border-bp-black">
-          <div className="lg:col-span-8">
-            <h2 className="about-reveal font-display-tight text-[clamp(2.25rem,4.6vw,4.15rem)] font-bold uppercase text-bp-black">
-              From a small beginning to building brands since {BRAND_ESTABLISHED}.
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Main Story Container */}
+          <div className="about-reveal bp-card lg:col-span-7 p-8 md:p-11 flex flex-col justify-between gap-6">
+            <h2 className="font-display-tight text-[clamp(2rem,4vw,3.4rem)] font-bold uppercase text-bp-black">
+              Building brands since {BRAND_ESTABLISHED}.
             </h2>
+
+            <div className="space-y-4 max-w-[58ch] text-[16px] md:text-[17px] leading-[1.65] text-bp-dark">
+              <p>
+                We began in <span className="font-numeric">{BRAND_ESTABLISHED}</span> building
+                websites from home through freelancing, personal connections and referrals.
+              </p>
+              <p>
+                When Founder <strong className="font-semibold text-bp-black">{BRAND_FOUNDER}</strong>{' '}
+                introduced digital marketing, {BRAND_NAME} evolved into a full-service creative and
+                technology partner under one roof.
+              </p>
+            </div>
           </div>
 
-          <div className="lg:col-span-4 lg:text-right">
-            <time
-              dateTime="2019"
-              className="about-reveal block font-numeric text-[clamp(3.8rem,7.5vw,6.4rem)] font-medium leading-none tracking-[-0.06em] text-bp-coral"
-            >
-              {BRAND_ESTABLISHED}
-            </time>
-            <span className="about-reveal mt-1.5 block text-[13px] text-bp-medium">
-              Year established
-            </span>
-          </div>
-        </div>
+          {/* Founder Container */}
+          <div className="about-reveal bp-card lg:col-span-5 p-8 md:p-11 flex flex-col justify-between gap-6">
+            <div className="flex items-start justify-between gap-4">
+              <time
+                dateTime="2019"
+                className="font-numeric text-[clamp(2.8rem,5vw,4.25rem)] font-semibold leading-none tracking-[-0.05em] text-bp-coral"
+              >
+                {BRAND_ESTABLISHED}
+              </time>
+              <span className="rounded-lg bg-bp-blue/10 px-3 py-1 text-[12px] font-semibold text-bp-blue">
+                Founder
+              </span>
+            </div>
 
-        {/* Band 1 — Early roots */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 py-14 md:py-20 border-b border-bp-light">
-          <div className="lg:col-span-4">
-            <h3 className="about-reveal font-display text-[22px] md:text-[26px] font-bold tracking-[-0.025em] leading-[1.18] text-bp-black">
-              Built through craft, referrals and real business needs.
-            </h3>
-          </div>
-
-          <div className="lg:col-span-8 space-y-5 max-w-[64ch] text-[16px] md:text-[18px] leading-[1.68] text-bp-dark">
-            <p className="about-reveal">
-              Every big journey begins with a small step. Ours began in{' '}
-              <span className="font-numeric">{BRAND_ESTABLISHED}</span> with a simple vision: to
-              help businesses build their identity in the digital world.
-            </p>
-            <p className="about-reveal">
-              For the first two years, we focused primarily on website development, working
-              independently from home and building our client base through freelancing, personal
-              connections and word-of-mouth referrals.
-            </p>
-            <p className="about-reveal">
-              What started as a small initiative gradually became an opportunity to understand
-              businesses, their challenges and their need for a stronger market presence.
-            </p>
-          </div>
-        </div>
-
-        {/* Band 2 — Founder Hassan + dignified portrait slot */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 py-14 md:py-20 border-b border-bp-light items-center">
-          <div className="lg:col-span-5">
-            <div className="about-reveal aspect-[4/3] sm:aspect-[5/4] lg:aspect-square w-full border border-bp-light border-t-4 border-t-bp-blue bg-bp-offwhite flex flex-col items-center justify-center p-8 text-center">
-              <p className="font-display text-[32px] md:text-[38px] font-bold uppercase tracking-[-0.03em] text-bp-black">
+            <div className="border-t border-bp-light pt-6">
+              <p className="font-display text-[30px] font-bold tracking-[-0.03em] text-bp-black">
                 {BRAND_FOUNDER}
               </p>
-              <p className="mt-2 text-[14px] text-bp-dark">
+              <p className="mt-1 text-[14px] text-bp-dark">
                 Founder, {BRAND_NAME}
               </p>
-              <p className="mt-6 max-w-[28ch] text-[12px] leading-[1.6] text-bp-medium border-t border-bp-light pt-4">
-                Official founder portrait slot. Replace with a verified photograph of {BRAND_FOUNDER} when available.
+              <p className="mt-4 text-[12px] text-bp-medium">
+                Portrait placeholder — add verified photo when available.
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-6">
-            <h3 className="about-reveal font-display text-[clamp(1.75rem,3vw,2.55rem)] font-bold tracking-[-0.03em] leading-[1.12] text-bp-black">
-              The beginning of a bigger vision
-            </h3>
+          {/* Dark Belief Container */}
+          <div className="about-reveal on-dark lg:col-span-12 rounded-2xl bg-bp-black text-bp-white p-8 md:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8">
+              <ScrollReveal
+                mode="enter"
+                enableBlur={false}
+                baseOpacity={0.25}
+                baseOffset={18}
+                duration={0.75}
+                textClassName="font-display text-[clamp(1.5rem,2.7vw,2.25rem)] font-bold tracking-[-0.025em] leading-[1.22] text-bp-white"
+              >
+                A long-term growth partner — not just a marketing vendor.
+              </ScrollReveal>
+            </div>
 
-            <div className="space-y-5 max-w-[62ch] text-[16px] md:text-[18px] leading-[1.68] text-bp-dark">
-              <p className="about-reveal">
-                A new chapter began when our Founder,{' '}
-                <strong className="font-semibold text-bp-black">{BRAND_FOUNDER}</strong>, introduced
-                digital marketing into our journey. He envisioned taking our work beyond website
-                development and helping businesses grow through the power of digital platforms,
-                creative communication and strategic marketing.
+            <div className="lg:col-span-4 lg:text-right border-t lg:border-t-0 lg:border-l border-bp-dark pt-5 lg:pt-0 lg:pl-8">
+              <p className="font-display text-[19px] font-bold text-bp-white">
+                {BRAND_NAME}
               </p>
-              <p className="about-reveal">
-                That vision laid the foundation for what we know today as{' '}
-                <strong className="font-semibold text-bp-black">{BRAND_NAME}</strong>.
-              </p>
-              <p className="about-reveal">
-                What began with website development evolved into a complete digital growth and
-                creative agency, bringing together marketing, technology, content and brand strategy
-                under one roof.
+              <p className="mt-1 text-[13px] text-bp-light">{BRAND_TAGLINE}</p>
+              <p className="mt-1.5 text-[12px] font-numeric text-bp-coral-soft">
+                Since {BRAND_ESTABLISHED}
               </p>
             </div>
-          </div>
-        </div>
-
-        {/* Band 3 — React Bits ScrollReveal statement + official brand signature */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-14 md:pt-20 items-end">
-          <div className="lg:col-span-8 space-y-6">
-            <ScrollReveal
-              mode="enter"
-              enableBlur={false}
-              baseOpacity={0.2}
-              baseOffset={20}
-              duration={0.8}
-              textClassName="font-display text-[clamp(1.6rem,2.9vw,2.45rem)] font-bold tracking-[-0.03em] leading-[1.2] text-bp-black"
-            >
-              We are not here just to deliver marketing services. We are here to become a long-term
-              growth partner for the brands we work with.
-            </ScrollReveal>
-
-            <p className="about-reveal max-w-[62ch] text-[16px] md:text-[17px] leading-[1.68] text-bp-dark">
-              Today, {BRAND_NAME} brings together creativity, technology, marketing strategy and
-              performance-focused execution to help brands move forward in an increasingly
-              competitive digital landscape. Our journey is still evolving, but our foundation
-              remains the same: understand the business, build the right strategy and create
-              opportunities for meaningful growth.
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 lg:text-right border-t lg:border-t-0 lg:border-l border-bp-light pt-6 lg:pt-0 lg:pl-8">
-            <p className="font-display text-[22px] font-bold uppercase tracking-[-0.025em] text-bp-black">
-              {BRAND_NAME}
-            </p>
-            <p className="mt-2 text-[14px] leading-[1.55] text-bp-dark">
-              {BRAND_TAGLINE}
-            </p>
-            <p className="mt-2 text-[13px] font-numeric text-bp-coral">
-              Since {BRAND_ESTABLISHED}.
-            </p>
           </div>
         </div>
       </div>
